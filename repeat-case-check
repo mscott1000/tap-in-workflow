@@ -11,7 +11,7 @@ const PHONE_MATCH_CONFIG = {
 const GRAVEYARD_CHECK = {
   logSheet: 'Weekly Call Log',
   logColumn: 11,       // K
-  sourceSheet: 'Graveyard prototype',
+  sourceSheet: 'TIC Graveyard',
   sourceColumn: 6,     // F
   firstDataRow: 2,
   red: '#f4cccc',
