@@ -5,13 +5,14 @@ const PHONE_MATCH_CONFIG = {
   COMPLETED_LABEL: 'Completed Call Log',
 
   PHONE_COLUMN: 18, // R after Contact Notes (M) is deleted
-  HEADER_ROW: 1
+  HEADER_ROW: 1,
+  DUPLICATE_COLOR: '#f4cccc'
 };
 
 const GRAVEYARD_CHECK = {
   logSheet: 'Weekly Call Log',
   logColumn: 11,       // K
-  sourceSheet: 'Graveyard prototype',
+  sourceSheet: 'TIC Graveyard',
   sourceColumn: 6,     // F
   firstDataRow: 2,
   red: '#f4cccc',
@@ -101,7 +102,10 @@ function phoneMatchCheckRow_(weeklySheet, completedSheet, rowNumber) {
   const baseText = phoneMatchStripMatchMessages_(currentDisplayText);
   const normalizedPhone = phoneMatchExtractNormalizedPhone_(baseText);
 
-  if (!normalizedPhone) return;
+  if (!normalizedPhone) {
+    phoneMatchUpdateIndicator_(phoneCell, []);
+    return;
+  }
 
   const weeklyMatches = phoneMatchFindMatchesInWeeklyLog_(
     weeklySheet,
@@ -113,8 +117,6 @@ function phoneMatchCheckRow_(weeklySheet, completedSheet, rowNumber) {
     completedSheet,
     normalizedPhone
   );
-
-  if (!weeklyMatches.length && !completedMatches.length) return;
 
   const messages = [];
 
@@ -130,11 +132,39 @@ function phoneMatchCheckRow_(weeklySheet, completedSheet, rowNumber) {
     );
   });
 
-  weeklySheet.getParent().toast(
-    messages.join(' - '),
-    `Phone duplicate on row ${rowNumber}`,
-    8
-  );
+  phoneMatchUpdateIndicator_(phoneCell, messages);
+}
+
+function phoneMatchUpdateIndicator_(phoneCell, messages) {
+  const heading = '[Weekly Call Log phone checker]';
+  const separator = '\n\n';
+  const currentNote = phoneCell.getNote();
+  const appendedBlock = currentNote.lastIndexOf(separator + heading + '\n');
+  const blockStart = appendedBlock < 0 && currentNote.startsWith(heading + '\n')
+    ? 0
+    : appendedBlock;
+  const block = blockStart < 0 ? '' : currentNote.slice(blockStart).trimStart();
+  const lines = block.split('\n');
+  const hasPreviousMatch = lines[0] === heading && lines.length > 1 &&
+    lines.slice(1).every(line =>
+      /^match found on row \d+ of (Weekly Call Log|Completed Call Log)$/.test(line)
+    );
+
+  const originalNote = hasPreviousMatch ? currentNote.slice(0, blockStart) : currentNote;
+  const nextNote = messages.length
+    ? [originalNote, [heading, ...messages].join('\n')].filter(Boolean).join(separator)
+    : originalNote;
+
+  if (nextNote !== currentNote) {
+    phoneCell.setNote(nextNote || null);
+  }
+
+  const color = PHONE_MATCH_CONFIG.DUPLICATE_COLOR;
+  if (messages.length && phoneCell.getBackground() !== color) {
+    phoneCell.setBackground(color);
+  } else if (!messages.length && hasPreviousMatch && phoneCell.getBackground() === color) {
+    phoneCell.setBackground(null);
+  }
 }
 
 function phoneMatchFindMatchesInWeeklyLog_(
