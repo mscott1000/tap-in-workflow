@@ -44,3 +44,7 @@ User authorized phase-free Cases and the **Create Cases** action. Generator sour
 ## Weekly Log Marker Copy
 
 The maintained Weekly Log Marker Copy maps Weekly Call Log column J (Prep Notes) to column Y of the intake tab in the marker. Synthetic verification covers queued and manual transfers. The installed source has not been inspected or changed, and no live sheet data was changed.
+
+## Weekly Call Log phone checker
+
+The standalone and combined repository versions now report phone duplicates in a spreadsheet toast. The phone check performs no cell writes, including name backfill and match annotations. Google Sheets offers no atomic write conditioned on a cell still being blank, so automatic backfill was removed. Synthetic checks covered matches, no matches, legacy annotations, blank cells, and a concurrent edit. The installed source has not been inspected or updated. No live sheet data changed.

@@ -21,3 +21,7 @@ Follow [CLIENT_ATTACHED_CASES.md](CLIENT_ATTACHED_CASES.md). Generator preparati
 ## Weekly Log Marker Copy
 
 Apply the column J to column Y mapping to the existing Weekly Log Marker Copy file in Apps Script after checking its current source. The repository change is prepared and tested. Confirm the live script location and mapping before editing it. Verify the result on a normal authorized transfer.
+
+## Weekly Call Log phone checker
+
+Verify which source implements the phone checker in the existing Apps Script project bound to the Weekly Call Log. Compare it against the corresponding repository file, `google-phone-number-duplicate-check` or `repeat-case-check`, before applying the read-only phone check. The two files are alternatives that define the same phone functions. Reconcile any newer live edits before saving.
