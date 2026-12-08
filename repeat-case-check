@@ -5,12 +5,7 @@ const PHONE_MATCH_CONFIG = {
   COMPLETED_LABEL: 'Completed Call Log',
 
   PHONE_COLUMN: 18, // R after Contact Notes (M) is deleted
-  HEADER_ROW: 1,
-  DUPLICATE_COLOR: '#f4cccc',
-
-  FN_HEADER: 'FN',
-  LN_HEADER: 'LN',
-  MN_HEADER: 'MN'
+  HEADER_ROW: 1
 };
 
 const GRAVEYARD_CHECK = {
@@ -29,11 +24,6 @@ const GRAVEYARD_CHECK = {
 
 function onEdit(e) {
   if (!e || !e.range) return;
-
-  // Preserve the existing optional marker-copy integration.
-  if (typeof weeklyMarkerCopyOnEdit_ === 'function') {
-    weeklyMarkerCopyOnEdit_(e);
-  }
 
   // Check case numbers in column K.
   checkGraveyardCasesOnEdit(e);
@@ -111,13 +101,7 @@ function phoneMatchCheckRow_(weeklySheet, completedSheet, rowNumber) {
   const baseText = phoneMatchStripMatchMessages_(currentDisplayText);
   const normalizedPhone = phoneMatchExtractNormalizedPhone_(baseText);
 
-  if (!normalizedPhone) {
-    if (baseText !== currentDisplayText) {
-      phoneCell.setValue(baseText);
-    }
-    phoneCell.setBackground(null);
-    return;
-  }
+  if (!normalizedPhone) return;
 
   const weeklyMatches = phoneMatchFindMatchesInWeeklyLog_(
     weeklySheet,
@@ -130,13 +114,7 @@ function phoneMatchCheckRow_(weeklySheet, completedSheet, rowNumber) {
     normalizedPhone
   );
 
-  if (!weeklyMatches.length && !completedMatches.length) {
-    if (baseText !== currentDisplayText) {
-      phoneCell.setValue(baseText);
-    }
-    phoneCell.setBackground(null);
-    return;
-  }
+  if (!weeklyMatches.length && !completedMatches.length) return;
 
   const messages = [];
 
@@ -152,16 +130,10 @@ function phoneMatchCheckRow_(weeklySheet, completedSheet, rowNumber) {
     );
   });
 
-  phoneCell.setValue(`${baseText} - ${messages.join(' - ')}`);
-  phoneCell.setBackground(PHONE_MATCH_CONFIG.DUPLICATE_COLOR);
-
-  phoneMatchBackfillNames_(
-    weeklySheet,
-    completedSheet,
-    rowNumber,
-    normalizedPhone,
-    weeklyMatches,
-    completedMatches
+  weeklySheet.getParent().toast(
+    messages.join(' - '),
+    `Phone duplicate on row ${rowNumber}`,
+    8
   );
 }
 
@@ -230,297 +202,6 @@ function phoneMatchFindMatchesInCompletedLog_(
   }
 
   return matches;
-}
-
-// ============================================================
-// NAME BACKFILLING
-// ============================================================
-
-function phoneMatchBackfillNames_(
-  weeklySheet,
-  completedSheet,
-  currentRow,
-  normalizedPhone,
-  weeklyMatches,
-  completedMatches
-) {
-  const headerMap = phoneMatchBuildHeaderMap_(weeklySheet);
-
-  const fnCol = headerMap[PHONE_MATCH_CONFIG.FN_HEADER];
-  const lnCol = headerMap[PHONE_MATCH_CONFIG.LN_HEADER];
-  const mnCol = headerMap[PHONE_MATCH_CONFIG.MN_HEADER];
-
-  if (!fnCol || !lnCol || !mnCol) return;
-
-  const currentFn = String(
-    weeklySheet.getRange(currentRow, fnCol).getDisplayValue() || ''
-  ).trim();
-
-  const currentLn = String(
-    weeklySheet.getRange(currentRow, lnCol).getDisplayValue() || ''
-  ).trim();
-
-  const currentMn = String(
-    weeklySheet.getRange(currentRow, mnCol).getDisplayValue() || ''
-  ).trim();
-
-  // Do not overwrite existing names.
-  const needFn = !currentFn;
-  const needLn = !currentLn;
-  const needMn = !currentMn;
-
-  if (!needFn && !needLn && !needMn) return;
-
-  let candidate = { first: '', last: '', middle: '' };
-
-  // Prefer matches from Weekly Call Log.
-  for (const matchRow of weeklyMatches) {
-    candidate = phoneMatchExtractNameFromWeeklyRow_(
-      weeklySheet,
-      headerMap,
-      matchRow
-    );
-
-    if (candidate.first || candidate.last || candidate.middle) break;
-  }
-
-  // Otherwise use the existing Completed Call Log heuristic.
-  if (!candidate.first && !candidate.last && !candidate.middle) {
-    for (const matchRow of completedMatches) {
-      candidate = phoneMatchExtractNameFromCompletedRow_(
-        completedSheet,
-        matchRow,
-        normalizedPhone
-      );
-
-      if (candidate.first || candidate.last || candidate.middle) break;
-    }
-  }
-
-  if (!candidate.first && !candidate.last && !candidate.middle) return;
-
-  if (needFn && candidate.first) {
-    weeklySheet.getRange(currentRow, fnCol).setValue(candidate.first);
-  }
-
-  if (needLn && candidate.last) {
-    weeklySheet.getRange(currentRow, lnCol).setValue(candidate.last);
-  }
-
-  if (needMn && candidate.middle) {
-    weeklySheet.getRange(currentRow, mnCol).setValue(candidate.middle);
-  }
-}
-
-function phoneMatchExtractNameFromWeeklyRow_(
-  weeklySheet,
-  headerMap,
-  rowNumber
-) {
-  const fnCol = headerMap[PHONE_MATCH_CONFIG.FN_HEADER];
-  const lnCol = headerMap[PHONE_MATCH_CONFIG.LN_HEADER];
-  const mnCol = headerMap[PHONE_MATCH_CONFIG.MN_HEADER];
-
-  return {
-    first: phoneMatchCleanNamePiece_(
-      fnCol ? weeklySheet.getRange(rowNumber, fnCol).getDisplayValue() : ''
-    ),
-    last: phoneMatchCleanNamePiece_(
-      lnCol ? weeklySheet.getRange(rowNumber, lnCol).getDisplayValue() : ''
-    ),
-    middle: phoneMatchCleanNamePiece_(
-      mnCol ? weeklySheet.getRange(rowNumber, mnCol).getDisplayValue() : ''
-    )
-  };
-}
-
-function phoneMatchExtractNameFromCompletedRow_(
-  completedSheet,
-  rowNumber,
-  normalizedPhone
-) {
-  const lastCol = completedSheet.getLastColumn();
-
-  if (lastCol < 1) {
-    return { first: '', last: '', middle: '' };
-  }
-
-  const rowValues = completedSheet
-    .getRange(rowNumber, 1, 1, lastCol)
-    .getDisplayValues()[0]
-    .map(value => String(value || '').trim());
-
-  const phoneHitIndexes = [];
-
-  for (let i = 0; i < rowValues.length; i++) {
-    if (
-      phoneMatchExtractNormalizedPhone_(rowValues[i]) === normalizedPhone
-    ) {
-      phoneHitIndexes.push(i);
-    }
-  }
-
-  for (const phoneIdx of phoneHitIndexes) {
-    const candidate = phoneMatchFindBestNameCandidateNearIndex_(
-      rowValues,
-      phoneIdx
-    );
-
-    if (candidate.first || candidate.last || candidate.middle) {
-      return candidate;
-    }
-  }
-
-  return phoneMatchFindBestNameCandidateInRow_(rowValues);
-}
-
-function phoneMatchFindBestNameCandidateNearIndex_(rowValues, phoneIdx) {
-  const from = Math.max(0, phoneIdx - 8);
-  const to = Math.min(rowValues.length - 1, phoneIdx + 8);
-
-  // Prefer First / Last / Middle patterns.
-  for (let start = from; start <= to - 2; start++) {
-    const candidate = phoneMatchBuildNameCandidate_(
-      rowValues.slice(start, start + 3)
-    );
-
-    if (candidate.first || candidate.last || candidate.middle) {
-      return candidate;
-    }
-  }
-
-  // Then try First / Last patterns.
-  for (let start = from; start <= to - 1; start++) {
-    const candidate = phoneMatchBuildNameCandidate_(
-      rowValues.slice(start, start + 2)
-    );
-
-    if (candidate.first || candidate.last || candidate.middle) {
-      return candidate;
-    }
-  }
-
-  return { first: '', last: '', middle: '' };
-}
-
-function phoneMatchFindBestNameCandidateInRow_(rowValues) {
-  for (let start = 0; start <= rowValues.length - 3; start++) {
-    const candidate = phoneMatchBuildNameCandidate_(
-      rowValues.slice(start, start + 3)
-    );
-
-    if (candidate.first || candidate.last || candidate.middle) {
-      return candidate;
-    }
-  }
-
-  for (let start = 0; start <= rowValues.length - 2; start++) {
-    const candidate = phoneMatchBuildNameCandidate_(
-      rowValues.slice(start, start + 2)
-    );
-
-    if (candidate.first || candidate.last || candidate.middle) {
-      return candidate;
-    }
-  }
-
-  return { first: '', last: '', middle: '' };
-}
-
-function phoneMatchBuildNameCandidate_(cells) {
-  const cleaned = cells.map(value => String(value || '').trim());
-
-  if (cleaned.length === 3) {
-    const [first, last, middle] = cleaned;
-
-    if (
-      phoneMatchLooksLikeStrongNameCell_(first) &&
-      phoneMatchLooksLikeStrongNameCell_(last) &&
-      phoneMatchLooksLikeMiddleCell_(middle)
-    ) {
-      return {
-        first: phoneMatchCleanNamePiece_(first),
-        last: phoneMatchCleanNamePiece_(last),
-        middle: phoneMatchCleanNamePiece_(middle)
-      };
-    }
-  }
-
-  if (cleaned.length === 2) {
-    const [first, last] = cleaned;
-
-    if (
-      phoneMatchLooksLikeStrongNameCell_(first) &&
-      phoneMatchLooksLikeStrongNameCell_(last)
-    ) {
-      return {
-        first: phoneMatchCleanNamePiece_(first),
-        last: phoneMatchCleanNamePiece_(last),
-        middle: ''
-      };
-    }
-  }
-
-  return { first: '', last: '', middle: '' };
-}
-
-function phoneMatchLooksLikeStrongNameCell_(value) {
-  const text = String(value || '').trim();
-
-  if (!text) return false;
-  if (phoneMatchExtractNormalizedPhone_(text)) return false;
-  if (/\d/.test(text)) return false;
-  if (!/^[A-Za-z][A-Za-z' -]*$/.test(text)) return false;
-  if (text.length < 2 || text.length > 30) return false;
-
-  const banned = new Set([
-    'TRUE', 'FALSE', 'YES', 'NO',
-    'ST', 'STATE', 'CITY', 'COUNTY', 'SAINT', 'MISSOURI',
-    'ATTORNEY', 'DEFENDANT', 'PLAINTIFF', 'CASE', 'BALANCE',
-    'DISPOSITION', 'LOCATION', 'FLORISSANT', 'KIRKWOOD',
-    'MANCHESTER', 'WEBSTER', 'UNIVERSITY', 'MUNICIPAL',
-    'JUDGE', 'WARRANT', 'SUMMONS', 'PHONE', 'ADDRESS'
-  ]);
-
-  return !banned.has(text.toUpperCase());
-}
-
-function phoneMatchLooksLikeMiddleCell_(value) {
-  const text = String(value || '').trim();
-
-  if (!text) return false;
-  if (phoneMatchExtractNormalizedPhone_(text)) return false;
-  if (/\d/.test(text)) return false;
-
-  if (/^[A-Za-z]\.?$/.test(text)) return true;
-
-  if (
-    /^[A-Za-z][A-Za-z' -]*$/.test(text) &&
-    text.length <= 20
-  ) return true;
-
-  return false;
-}
-
-function phoneMatchCleanNamePiece_(value) {
-  return String(value || '').replace(/\s+/g, ' ').trim();
-}
-
-function phoneMatchBuildHeaderMap_(sheet) {
-  const headers = sheet.getRange(
-    PHONE_MATCH_CONFIG.HEADER_ROW,
-    1,
-    1,
-    sheet.getLastColumn()
-  ).getDisplayValues()[0].map(value => String(value || '').trim());
-
-  const map = {};
-
-  headers.forEach((header, index) => {
-    if (header) map[header] = index + 1;
-  });
-
-  return map;
 }
 
 function phoneMatchExtractNormalizedPhone_(value) {
