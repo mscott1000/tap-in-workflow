@@ -24,4 +24,4 @@ Apply the column J to column Y mapping to the existing Weekly Log Marker Copy fi
 
 ## Weekly Call Log phone checker
 
-Verify which source implements the phone checker in the existing Apps Script project bound to the Weekly Call Log. Compare it against the corresponding repository file, `google-phone-number-duplicate-check` or `repeat-case-check`, before applying the read-only phone check. The two files are alternatives that define the same phone functions. Reconcile any newer live edits before saving.
+Verify which source implements the phone checker in the existing Apps Script project bound to the Weekly Call Log. Compare it against the corresponding repository file, `google-phone-number-duplicate-check` or `repeat-case-check`, before applying the phone check that reports duplicate locations in a cell note and highlights the phone cell. The two files are alternatives that define the same phone functions. Reconcile any newer live edits before saving.

@@ -47,4 +47,4 @@ The maintained Weekly Log Marker Copy maps Weekly Call Log column J (Prep Notes)
 
 ## Weekly Call Log phone checker
 
-The standalone and combined repository versions now report phone duplicates in a spreadsheet toast. The phone check performs no cell writes, including name backfill and match annotations. Google Sheets offers no atomic write conditioned on a cell still being blank, so automatic backfill was removed. Synthetic checks covered matches, no matches, legacy annotations, blank cells, and a concurrent edit. The installed source has not been inspected or updated. No live sheet data changed.
+The standalone and combined repository versions highlight duplicate phone cells in light red and report matching rows in a cell note. The checker preserves the phone value and existing note text and performs no cell-value writes or name backfill. Synthetic checks covered matches, repeat runs, existing notes, cleanup, blank cells, and a concurrent phone edit. The installed source has not been updated. No live sheet data changed.
