@@ -48,3 +48,11 @@ The maintained Weekly Log Marker Copy maps Weekly Call Log column J (Prep Notes)
 ## Weekly Call Log phone checker
 
 The standalone and combined repository versions highlight duplicate phone cells in light red and report matching rows in a cell note. The checker preserves the phone value and existing note text and performs no cell-value writes or name backfill. Synthetic checks covered matches, repeat runs, existing notes, cleanup, blank cells, and a concurrent phone edit. The installed source has not been updated. No live sheet data changed.
+
+## Intake deletion protection — ledger prepared
+
+The user explicitly authorized a durable importer ledger after observing deleted Clients reappear. Maintained intake source now checks IntakeImportLedger independently of Clients. Completed imports stay suppressed after deletion. Pending identity-stage failures can retry; an existing Client after an interrupted append is reconciled; an ambiguous missing Client after an attempted write is held as ReviewRequired instead of recreated.
+
+Connected tools created IntakeImportLedger (sheetId 29003001), wrote the four approved headers, and registered 49 distinct currently present gmail_-keyed Clients as Imported. Exact A1:D50 readback matched. These are bookkeeping writes in the working Sheet; no existing Client, identity, Case, or Communication values were edited. The actual keys remain only in the working Sheet, not in GitHub. The source has not been installed or executed live. Existing Gmail query, parser/mapping, history-hook boundary and schedule are retained. Current installed-source equality remains unverified. See [INTAKE_IMPORT_LEDGER.md](INTAKE_IMPORT_LEDGER.md) for installation, failure handling and scoped verification.
+
+Validation for this preparation: all eight synthetic suites and source/configuration checks passed through npm run setup; git diff --check passed.

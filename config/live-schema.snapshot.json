@@ -108,6 +108,17 @@
         "SourceTimestamp",
         "MatchDetails"
       ]
+    },
+    "IntakeImportLedger": {
+      "sheetId": 29003001,
+      "headers": [
+        "ClientRowID",
+        "SourceMessageID",
+        "State",
+        "RecordedAt"
+      ],
+      "source": "Connected creation and exact readback during the approved intake-ledger task; other table snapshots retain their original provenance.",
+      "containsRowData": false
     }
   },
   "appsheetObservations": {

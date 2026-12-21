@@ -25,3 +25,7 @@ Apply the column J to column Y mapping to the existing Weekly Log Marker Copy fi
 ## Weekly Call Log phone checker
 
 Verify which source implements the phone checker in the existing Apps Script project bound to the Weekly Call Log. Compare it against the corresponding repository file, `google-phone-number-duplicate-check` or `repeat-case-check`, before applying the phone check that reports duplicate locations in a cell note and highlights the phone cell. The two files are alternatives that define the same phone functions. Reconcile any newer live edits before saving.
+
+## Intake deletion protection
+
+The user authorized this specific intake repair. The ledger tab and 49-key baseline are prepared and read back; do not recreate or clear them. Reconcile the current saved appsheet-intake-forms source before installing only the approved complete importer file in AppSheet Intake. Preserve its current trigger. Then agree a fictional new-submission/deletion/repeat scope; no live run or record deletion was performed by Codex. Follow [INTAKE_IMPORT_LEDGER.md](INTAKE_IMPORT_LEDGER.md). Installation and live behavior remain pending.

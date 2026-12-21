@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const tests = [
   'integrations/gmail-phase-two-importer.test.cjs',
+  'integrations/intake-import-ledger.test.cjs',
   'integrations/identity-review-core.test.js',
   'integrations/eligible-cases-core.test.js',
   'integrations/eligible-cases-adapter.test.cjs',

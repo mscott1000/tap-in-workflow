@@ -5,6 +5,7 @@ const source = fs.readFileSync(__dirname + '/gmail-phase-two-importer.gs', 'utf8
 const clientHeaders = ['ClientID','ClientRowID','FirstName','LastName','MiddleName','DOB','Phone','Email','Address','ClientPhase','ClientStatus','TICWeek','FirstContactDate','DateFormSubmitted','Race','Gender','Location','ReasonMissingCourtCategory','ReferralSource','PrimaryContactMethod','OnlineForm','Notes','PriorTICClient','PriorTICClientReason'];
 const identityHeaders = ['ClientID','FirstName','LastName','MiddleName','DOB','Phone','Email','Address','ClientStatus','CurrentClientRowID','TICWeek','FirstContactDate','DateFormSubmitted','Race','Gender','ReferralSource','ReferToTBP','ReferToHolland','PrimaryContactMethod','OnlineForm','Notes','Log'];
 const clientRows = [clientHeaders], identityRows = [identityHeaders];
+const ledgerRows = [['ClientRowID','SourceMessageID','State','RecordedAt']];
 let unread = true, failAfterClientWrite = true, failClientAppend = false, flushCount = 0, messageId = 'fixture-001';
 const msg = {
   isUnread: () => { throw new Error('AppSheet importer must not depend on read state'); }, getId: () => messageId,
@@ -19,11 +20,11 @@ const searches = [];
 function mockSheet(rows, name) {
   return {
     getLastColumn: () => rows[0].length, getLastRow: () => rows.length,
-    getRange: (r,c,h,w) => ({getValues: () => rows.slice(r-1,r-1+h).map(row => row.slice(c-1,c-1+w))}),
+    getRange: (r,c,h,w) => ({getValues: () => rows.slice(r-1,r-1+h).map(row => row.slice(c-1,c-1+w)), setValue:value=>{rows[r-1][c-1]=value;}}),
     appendRow: row => { if (name === 'Clients' && failClientAppend) throw new Error('simulated client append failure'); rows.push(row); }
   };
 }
-const sheets = {Clients:mockSheet(clientRows,'Clients'), ClientIdentities:mockSheet(identityRows,'ClientIdentities')};
+const sheets = {Clients:mockSheet(clientRows,'Clients'), ClientIdentities:mockSheet(identityRows,'ClientIdentities'), IntakeImportLedger:mockSheet(ledgerRows,'IntakeImportLedger')};
 const ctx = vm.createContext({console, Set, Map, Date, Object,
   Utilities:{formatDate:(date,tz) => new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(date)},
   LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})},
@@ -54,6 +55,12 @@ messageId='fixture-002'; unread=true; failClientAppend=true;
 assert.throws(()=>ctx.runIngest(), /simulated client append failure/);
 assert.equal(identityRows.length,3); assert.equal(clientRows.length,2);
 failClientAppend=false; ctx.runIngest();
+assert.equal(clientRows.length,2,'Ambiguous missing Client writes require review, not automatic recreation');
+const reviewed=ledgerRows.find(row=>row[0]==='gmail_fixture-002');
+assert.equal(reviewed[2],'ReviewRequired');
+// Explicitly approved retry of this synthetic failure only.
+reviewed[2]='Pending';
+ctx.runIngest();
 assert.equal(identityRows.length,3); assert.equal(clientRows.length,3);
 assert.equal(mapped(clientHeaders,clientRows[2]).ClientID,mapped(identityHeaders,identityRows[2]).ClientID);
 // Old importer ran first and marked a new email read. AppSheet must still import it.
