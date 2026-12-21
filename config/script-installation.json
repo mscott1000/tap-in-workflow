@@ -8,7 +8,8 @@
       "source": "integrations/gmail-phase-two-importer.gs",
       "project": "appsheet-intake",
       "editorFile": "appsheet-intake-forms",
-      "state": "reconcile-before-replacement"
+      "state": "reconcile-before-replacement",
+      "note": "Ledger-backed deletion protection prepared. IntakeImportLedger must exist before this file is saved. Compare current live source before replacement; preserve the schedule and all other files. See docs/INTAKE_IMPORT_LEDGER.md."
     },
     {
       "source": "integrations/identity-review-core.js",

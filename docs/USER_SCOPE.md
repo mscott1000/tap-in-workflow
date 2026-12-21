@@ -26,3 +26,7 @@ The user explicitly superseded the previous Case-phase model: all five phase vie
 The generator button is **Create Cases**, ideally near **Eligible Cases** in Client_Detail; **Add Case** remains manual entry. Generate every supported case and skip already-linked case numbers. Existing CASESTATUS default is retained pending a separate instruction.
 
 The user handles AppSheet column organization, sorting, grouping, and backend configuration unless explicitly delegated. The working Sheet **Tap In Center — AppSheet System** is live data/schema truth; GitHub remains maintained script truth. The user reports no changes since the prior handoff and AppSheet schema is current. See [CLIENT_ATTACHED_CASES.md](CLIENT_ATTACHED_CASES.md) for evidence and remaining configuration gaps.
+
+## Authorized intake deletion repair
+
+The user specifically reopened intake to stop deleted Client rows from being recreated, then explicitly authorized the importer update and creation of IntakeImportLedger. This authorization covers the scoped ledger, tests and handoff; it does not reopen unrelated confirmed-working areas or authorize assistant-run live scripts, trigger changes, Client deletion, or mailbox writes. Inspection is otherwise read-only unless the user expressly authorizes a change. See INTAKE_IMPORT_LEDGER.md.

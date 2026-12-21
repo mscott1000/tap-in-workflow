@@ -1,11 +1,13 @@
-// Install in a SEPARATE Apps Script project owned by the intake mailbox account.
+// Maintained source for appsheet-intake-forms in the existing AppSheet Intake project.
 // Runs alongside google-intake-form-auto-add without changing its code or trigger.
 const CONFIG = {
   SHEET_ID: '1Yhol_3USiPmUNNhz6Mmyou2ArJ93WAlCdEKzNfi5TD8',
   SHEET_NAME: 'Clients',
   IDENTITY_SHEET_NAME: 'ClientIdentities',
+  LEDGER_SHEET_NAME: 'IntakeImportLedger',
   // Include read messages: the original importer may have already marked them read.
-  // ClientRowID records the message ID; no Gmail labels/read-state changes are needed.
+  // A persistent ledger remembers completed imports after staff delete Client rows.
+  // No Gmail labels/read-state changes are needed.
   GMAIL_QUERY: 'subject:"Intake Form -" newer_than:3d',
   TIMEZONE: 'America/Chicago',
   MAX_THREADS_PER_PAGE: 50,
@@ -21,6 +23,7 @@ function runIngest() {
     const workbook = SpreadsheetApp.openById(CONFIG.SHEET_ID);
     const clients = workbook.getSheetByName(CONFIG.SHEET_NAME);
     const identities = workbook.getSheetByName(CONFIG.IDENTITY_SHEET_NAME);
+    const ledger = readIntakeImportLedger_(workbook.getSheetByName(CONFIG.LEDGER_SHEET_NAME));
     if (!clients || !identities) throw new Error('Clients or ClientIdentities tab not found');
     const clientHeaders = clients.getRange(1, 1, 1, clients.getLastColumn()).getValues()[0];
     const identityHeaders = identities.getRange(1, 1, 1, identities.getLastColumn()).getValues()[0];
@@ -34,7 +37,16 @@ function runIngest() {
       ? identities.getRange(2, 1, identities.getLastRow() - 1, identityHeaders.length).getValues() : [];
     const identityIds = new Set(identityRows.map(row => String(row[identityHeaders.indexOf('ClientID')])));
 
+    // Register pre-ledger imports and repair a completed row whose checkpoint failed.
+    // Only keys still present in Clients can establish a completed legacy import.
+    clientByKey.forEach((row, key) => {
+      if (key.startsWith('gmail_') && key.length > 6) {
+        writeIntakeImportLedger_(ledger, key, 'Imported');
+      }
+    });
+
     let created = 0;
+    let reviewRequired = 0;
     let skipped = 0;
     // Page past already-imported messages so the newest page cannot starve older ones.
     for (let start = 0; created < CONFIG.MAX_NEW_CLIENTS_PER_RUN; start += CONFIG.MAX_THREADS_PER_PAGE) {
@@ -59,6 +71,15 @@ function runIngest() {
             if (existing.PriorTICClient === 'Pending') importedClientRowIds.push(key);
             continue;
           }
+          const priorImport = ledger.records.get(key);
+          if (priorImport && priorImport.State === 'Imported') continue;
+          if (priorImport && (priorImport.State === 'WritingClient' || priorImport.State === 'ReviewRequired')) {
+            // A missing row after an attempted write could be a deliberate deletion.
+            // Do not guess or recreate it. Explicit per-message review is required.
+            writeIntakeImportLedger_(ledger, key, 'ReviewRequired');
+            reviewRequired++;
+            continue;
+          }
           const fields = parseIntakeMessage_(msg);
           const fullName = fields.name || String(msg.getSubject()).replace(/^Intake Form\s*-\s*/i, '').trim();
           if (!fullName || (!fields.phone && !fields.email)) { skipped++; continue; }
@@ -66,15 +87,21 @@ function runIngest() {
           if (!validIntakeIdentity_(record)) { skipped++; continue; }
           record.ClientID = keyIdentityId;
 
-          // Write identity first. If the client append fails, a retry reuses the same identity.
+          writeIntakeImportLedger_(ledger, key, 'Pending');
+
+          // Write identity first. A reviewed retry reuses an already-written identity.
           if (!identityIds.has(keyIdentityId)) {
             appendMappedRow_(identities, identityHeaders, buildIntakeIdentity_(record, keyIdentityId));
             SpreadsheetApp.flush();
             identityIds.add(keyIdentityId);
           }
+          // Persist intent before attempting the Client write. Missing ambiguous
+          // writes are held for review; an existing written row is repaired above.
+          writeIntakeImportLedger_(ledger, key, 'WritingClient');
           appendMappedRow_(clients, clientHeaders, record);
           SpreadsheetApp.flush();
           clientByKey.set(key, clientHeaders.map(name => record[name] || ''));
+          writeIntakeImportLedger_(ledger, key, 'Imported');
           importedClientRowIds.push(key);
           created++;
           if (created >= CONFIG.MAX_NEW_CLIENTS_PER_RUN) break;
@@ -83,11 +110,59 @@ function runIngest() {
       }
       if (threads.length < CONFIG.MAX_THREADS_PER_PAGE) break;
     }
-    console.log('Phase 2 intake: created=' + created + ', skipped=' + skipped);
+    console.log('Phase 2 intake: created=' + created + ', skipped=' + skipped + ', reviewRequired=' + reviewRequired);
   } finally { lock.releaseLock(); }
   // Run only matching checks, after releasing the import lock. The existing
   // mailbox schedule also supplies one daily history refresh, not minute polling.
   if (typeof runTICIntakeChecks === 'function') runTICIntakeChecks(importedClientRowIds);
+}
+
+// Ledger cells contain opaque IDs and processing metadata only, never message bodies.
+function readIntakeImportLedger_(sheet) {
+  if (!sheet) throw new Error('IntakeImportLedger tab missing; prepare the ledger before installing this importer.');
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const required = ['ClientRowID', 'SourceMessageID', 'State', 'RecordedAt'];
+  requireColumns_(headers, required, 'IntakeImportLedger');
+  required.forEach(name => {
+    if (headers.indexOf(name) !== headers.lastIndexOf(name)) throw new Error('Duplicate IntakeImportLedger header: ' + name);
+  });
+  const records = new Map();
+  const rows = sheet.getLastRow() > 1
+    ? sheet.getRange(2, 1, sheet.getLastRow() - 1, headers.length).getValues() : [];
+  rows.forEach((row, index) => {
+    if (row.every(value => value === '' || value == null)) return;
+    const record = Object.fromEntries(headers.map((name, i) => [name, row[i]]));
+    const key = record.ClientRowID;
+    if (typeof key !== 'string' || typeof record.SourceMessageID !== 'string' ||
+        !record.SourceMessageID || key !== 'gmail_' + record.SourceMessageID ||
+        !['Pending', 'WritingClient', 'Imported', 'ReviewRequired'].includes(record.State)) {
+      throw new Error('Invalid IntakeImportLedger entry at row ' + (index + 2) + '; no Gmail scan performed.');
+    }
+    if (records.has(key)) throw new Error('Duplicate IntakeImportLedger key at row ' + (index + 2) + '; review the ledger.');
+    record.rowNumber = index + 2;
+    records.set(key, record);
+  });
+  return {sheet: sheet, headers: headers, records: records};
+}
+
+function writeIntakeImportLedger_(ledger, key, state) {
+  const existing = ledger.records.get(key);
+  if (existing && existing.State === state) return;
+  const recordedAt = new Date().toISOString();
+  if (!existing) {
+    const record = {ClientRowID: key, SourceMessageID: key.slice(6), State: state, RecordedAt: recordedAt};
+    appendMappedRow_(ledger.sheet, ledger.headers, record);
+    SpreadsheetApp.flush();
+    record.rowNumber = ledger.sheet.getLastRow();
+    ledger.records.set(key, record);
+    return;
+  }
+  // Write the state last, and flush before allowing any Client append.
+  ledger.sheet.getRange(existing.rowNumber, ledger.headers.indexOf('RecordedAt') + 1, 1, 1).setValue(recordedAt);
+  ledger.sheet.getRange(existing.rowNumber, ledger.headers.indexOf('State') + 1, 1, 1).setValue(state);
+  SpreadsheetApp.flush();
+  existing.State = state;
+  existing.RecordedAt = recordedAt;
 }
 
 function validIntakeIdentity_(record) {
