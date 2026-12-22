@@ -34,3 +34,7 @@ The user specifically reopened intake to stop deleted Client rows from being rec
 ## Authorized Voice transcript extension
 
 The user explicitly reopened the working Voice call log and authorized retaining the legacy at-least-11-word transcription rule for AppSheet Communications. This supersedes the prior no-transcript-storage boundary only for this scoped extension: append VoicemailTranscript, save qualifying text on newly imported notifications and prepare ContactType/transcript display instructions. Keep matching notes and independent Communications intact. No historical backfill, live script execution, baseline reset, trigger change or unrelated cleanup is authorized. See [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md).
+
+## Authorized Communication source links — new imports only
+
+The user explicitly authorized adding the intake-style source-row links to the Phase 1 Communication matcher, then selected **Newly imported rows only** when asked about existing records. This authorizes the empty CommunicationMatches store, one linked match record per newly imported Communication/source row, tested Voice source and user-only AppSheet setup instructions. Preserve match text, independent Communications, matching rules and the original cursor/timer. No historical backfill, existing-record rewrite, identity merge, client attachment, live script run or trigger change is authorized. See [VOICE_SOURCE_LINKS.md](VOICE_SOURCE_LINKS.md).

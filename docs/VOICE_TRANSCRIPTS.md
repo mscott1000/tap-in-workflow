@@ -1,3 +1,5 @@
+> **Newer complete source:** [VOICE_SOURCE_LINKS.md](VOICE_SOURCE_LINKS.md) adds per-match row links for newly imported Communications and includes this transcript extension. Use that single-file replacement and its prepared match-table prerequisite. The transcript field/display instructions below still apply.
+
 # Google Voice transcripts in Communications
 
 The user authorized extending the working Voice call log to retain qualifying Google Voice transcriptions and distinguish Voicemail from Missed Call in Intake. This is the legacy call-log capability: `google-call-log-auto-add` uses `VOICEMAIL_MIN_WORDS: 11` and writes qualifying text to Prep Notes. The legacy script is unchanged. The AppSheet extension uses a separate physical VOICEMAILTRANSCRIPT field, preserving STAFFNOTES and its matching advice.

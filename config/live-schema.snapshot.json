@@ -121,6 +121,21 @@
       ],
       "source": "Connected creation and exact readback during the approved intake-ledger task; other table snapshots retain their original provenance.",
       "containsRowData": false
+    },
+    "CommunicationMatches": {
+      "sheetId": 29004001,
+      "headers": [
+        "MatchID",
+        "CommunicationID",
+        "MatchLabel",
+        "SourceTab",
+        "SourceRow",
+        "MatchReasons",
+        "MatchedName",
+        "SourceLink"
+      ],
+      "source": "Connected creation and exact native-cell A1:H1 readback during the approved newly-imported-only Communication source-link task. Empty store; no operational match rows written by tools. Other snapshots retain their own provenance.",
+      "containsRowData": false
     }
   },
   "appsheetObservations": {
@@ -148,6 +163,7 @@
   "headerReadbackRanges": {
     "Clients": "A1:AM1",
     "Cases": "A1:AJ1",
-    "Communications": "A1:P1"
+    "Communications": "A1:P1",
+    "CommunicationMatches": "A1:H1"
   }
 }

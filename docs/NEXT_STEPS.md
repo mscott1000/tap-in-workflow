@@ -33,3 +33,7 @@ The user authorized this specific intake repair. The ledger tab and 49-key basel
 ## Current task: Voice transcript extension
 
 Follow [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md). Communications!P1 is already added/read back and the full source is prepared/tested. Remaining user steps: establish whether voice-communications has newer live edits; replace only that file in AppSheet Intake; save without initialization/trigger changes; refresh only Communications schema in AppSheet and expose ContactType in Intake plus VoicemailTranscript in the existing detail. No historical backfill. Live success remains unverified until an agreed staff-controlled notification is observed through the existing timer.
+
+## Current task: Communication source-row links
+
+Follow [VOICE_SOURCE_LINKS.md](VOICE_SOURCE_LINKS.md). The empty CommunicationMatches sheet is created and verified; do not recreate it. User registers it in AppSheet as read-only, sets MatchID as key and CommunicationID as Ref to Communications, adds the related list to Phase1_Communications and the actual Communication detail view, and includes SourceLink in its inline table. Then reconcile saved source and install only the newest complete voice-communications file, which also includes the transcript extension. Preserve cursor/timer. Existing rows are explicitly excluded; no backfill or assistant-run live test. The uploaded app export contains Communications_Detail and OpenCommunications_Detail; current automatic routing is not independently verified.
