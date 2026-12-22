@@ -56,3 +56,11 @@ The user explicitly authorized a durable importer ledger after observing deleted
 Connected tools created IntakeImportLedger (sheetId 29003001), wrote the four approved headers, and registered 49 distinct currently present gmail_-keyed Clients as Imported. Exact A1:D50 readback matched. These are bookkeeping writes in the working Sheet; no existing Client, identity, Case, or Communication values were edited. The actual keys remain only in the working Sheet, not in GitHub. The source has not been installed or executed live. Existing Gmail query, parser/mapping, history-hook boundary and schedule are retained. Current installed-source equality remains unverified. See [INTAKE_IMPORT_LEDGER.md](INTAKE_IMPORT_LEDGER.md) for installation, failure handling and scoped verification.
 
 Validation for this preparation: all eight synthetic suites and source/configuration checks passed through npm run setup; git diff --check passed.
+
+## Voice transcript extension — prepared, not installed
+
+The user authorized restoring the legacy meaningful-transcription capability for AppSheet Communications. Maintained voice-communications now stores extracted text of at least 11 words in the new physical VoicemailTranscript field, preserving the existing Voicemail/Missed Call classifier. StaffNotes remains matching advice. No unrelated runtime file, import cursor, mailbox binding or timer was changed. Previously imported rows are not replayed.
+
+Connected tools appended Communications!P1 = VoicemailTranscript (sheetId 29001001), applied text/wrap formatting and verified the exact A1:P1 header readback. Existing headers and record values were preserved; no transcripts were imported by tools. The running prior importer accepts the additional header and leaves it blank. No AppSheet schema refresh or display configuration was performed.
+
+The complete source, synthetic boundary/HTML/plain-text/literal-storage/deduplication/missing-header tests and user handoff are in [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md). All eight synthetic suites and source/configuration checks passed through npm run setup; git diff --check passed. Current saved-source equality must be established before user replacement. Original call-log operation remains user-confirmed live; transcript storage is prepared only, with no live execution or installation claimed.

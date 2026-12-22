@@ -1,3 +1,5 @@
+> **Current transcript update:** The original installation below is complete. Use [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md) for the newly approved single-file extension. Preserve the existing state/timer; do not repeat initialization or activation.
+
 # Install Google Voice polling — one minute
 
 Prepared 2026-10-30. The user selected **one-minute Apps Script polling** in this chat, replacing the earlier 15-second request. This installs one changed file in an existing project. Code is tested in the repository; no live installation or activation has been performed by Codex.

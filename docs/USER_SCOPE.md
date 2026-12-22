@@ -30,3 +30,7 @@ The user handles AppSheet column organization, sorting, grouping, and backend co
 ## Authorized intake deletion repair
 
 The user specifically reopened intake to stop deleted Client rows from being recreated, then explicitly authorized the importer update and creation of IntakeImportLedger. This authorization covers the scoped ledger, tests and handoff; it does not reopen unrelated confirmed-working areas or authorize assistant-run live scripts, trigger changes, Client deletion, or mailbox writes. Inspection is otherwise read-only unless the user expressly authorizes a change. See INTAKE_IMPORT_LEDGER.md.
+
+## Authorized Voice transcript extension
+
+The user explicitly reopened the working Voice call log and authorized retaining the legacy at-least-11-word transcription rule for AppSheet Communications. This supersedes the prior no-transcript-storage boundary only for this scoped extension: append VoicemailTranscript, save qualifying text on newly imported notifications and prepare ContactType/transcript display instructions. Keep matching notes and independent Communications intact. No historical backfill, live script execution, baseline reset, trigger change or unrelated cleanup is authorized. See [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md).

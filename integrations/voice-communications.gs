@@ -1,8 +1,8 @@
-/* Google Voice -> Communications. No Gmail writes or transcript storage. */
+/* Google Voice -> Communications. No Gmail writes. Qualifying transcripts are saved only to the Sheet. */
 var TICVoice = (function () {
   var headers = ['CommunicationID','ContactType','Phone','Date','Time','StaffNotes',
     'ContactLog','Status','FirstName','MiddleName','LastName','ClientRowID',
-    'SourceMessageID','SourceTimestamp','MatchDetails'];
+    'SourceMessageID','SourceTimestamp','MatchDetails','VoicemailTranscript'];
   function clean(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
   function digits(v) {
     var d = String(v || '').replace(/\D/g, '');
@@ -48,11 +48,13 @@ var TICVoice = (function () {
     }
     var htmlText = String(html || '').replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,' ')
       .replace(/&nbsp;/gi,' ').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
-    var words = m[1].toLowerCase() === 'voicemail'
-      ? (transcript(plain) || transcript(htmlText)).match(/[A-Za-z0-9']+/g) : null;
+    var text = m[1].toLowerCase() === 'voicemail' ? (transcript(plain) || transcript(htmlText)) : '';
+    var words = text.match(/[A-Za-z0-9']+/g);
+    var meaningful = words && words.length >= 11;
     var p = parts(caller);
-    return {ContactType:words && words.length >= 11 ? 'Voicemail' : 'Missed Call',
-      Phone:callerPhone,FirstName:p.first,MiddleName:p.middle,LastName:p.last};
+    return {ContactType:meaningful ? 'Voicemail' : 'Missed Call',
+      Phone:callerPhone,FirstName:p.first,MiddleName:p.middle,LastName:p.last,
+      VoicemailTranscript:meaningful ? text : ''};
   }
   function matches(record, people) {
     var d = digits(record.Phone), first = name(record.FirstName), last = name(record.LastName);

@@ -1,3 +1,5 @@
+> **Approved Voice transcript update:** The original call log is working. A qualifying-transcript extension and Communications!P1 header are prepared; installation and AppSheet display configuration remain user steps. Follow [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md), preserving the existing state/timer.
+
 > **Voice call log — complete:** the user installed voice-communications, verified import/deduplication, enabled one-minute polling, and confirmed scheduled operation. See [live evidence](VOICE_LIVE_VERIFICATION.md). Preserve its existing state/timer; the [installation guide](VOICE_INSTALLATION.md) is reference, not a pending task. Generator installation remains separate.
 
 > **Generator-only update:** See [GENERATOR_INSTALLATION.md](GENERATOR_INSTALLATION.md). Only eligible-cases-install is prepared for addition in AppSheet Intake. Do not replace other working files from this handoff.
@@ -17,7 +19,7 @@ The machine-readable map is ../config/script-installation.json.
 | integrations/gmail-phase-two-importer.gs | AppSheet Intake | appsheet-intake-forms | Maintained copy; live equality needs confirmation |
 | integrations/identity-review-core.js | AppSheet Intake | history-match-core | Maintained copy; live equality needs confirmation |
 | integrations/identity-review-adapter.gs | AppSheet Intake | history-match-adapter | Maintained copy; live equality needs confirmation |
-| integrations/voice-communications.gs | AppSheet Intake | voice-communications | Tested incremental replacement; follow VOICE_INSTALLATION.md |
+| integrations/voice-communications.gs | AppSheet Intake | voice-communications | Tested transcript extension; follow VOICE_TRANSCRIPTS.md |
 | integrations/eligible-cases-install.gs | AppSheet Intake | eligible-cases-install | Tested generator-only update; follow GENERATOR_INSTALLATION.md |
 
 AppSheet Intake: https://script.google.com/home/projects/12e-XiMzRPQvbJEZ9Xr24wwnvOPoKcqgO8hyRPCi45iiCoZyfnRvmJYkz/edit

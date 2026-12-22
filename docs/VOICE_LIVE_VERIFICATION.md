@@ -28,3 +28,7 @@ Times above are the user's reported evening times; no calendar date is inferred 
 Use the receiving mailbox account for future authorized maintenance. Script state is bound to that mailbox, and triggers run as their creator. Do not create a second trigger or delete `TIC_VOICE_SYNC_V2` to troubleshoot without an explicitly agreed scope. Do not delete the test row as cleanup without approval. No mailbox address, caller number, message ID, notification body or transcript is included here.
 
 Normal processing uses incremental message history, metadata-first filtering and at most 50 message IDs per run. Recovery uses bounded receipt-time windows. Existing message keys prevent repeat rows; read/unread state is unchanged. The selected one-minute polling schedule supersedes the earlier 15-second request and does not guarantee exact end-to-end delivery within 60 seconds.
+
+## Subsequently approved transcript extension
+
+The original live evidence above remains unchanged. The user later authorized storing qualifying transcriptions in Communications.VoicemailTranscript. That code and header are prepared; no new live installation or execution is established. Follow [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md) without repeating baseline/timer setup.

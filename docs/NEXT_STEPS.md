@@ -29,3 +29,7 @@ Verify which source implements the phone checker in the existing Apps Script pro
 ## Intake deletion protection
 
 The user authorized this specific intake repair. The ledger tab and 49-key baseline are prepared and read back; do not recreate or clear them. Reconcile the current saved appsheet-intake-forms source before installing only the approved complete importer file in AppSheet Intake. Preserve its current trigger. Then agree a fictional new-submission/deletion/repeat scope; no live run or record deletion was performed by Codex. Follow [INTAKE_IMPORT_LEDGER.md](INTAKE_IMPORT_LEDGER.md). Installation and live behavior remain pending.
+
+## Current task: Voice transcript extension
+
+Follow [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md). Communications!P1 is already added/read back and the full source is prepared/tested. Remaining user steps: establish whether voice-communications has newer live edits; replace only that file in AppSheet Intake; save without initialization/trigger changes; refresh only Communications schema in AppSheet and expose ContactType in Intake plus VoicemailTranscript in the existing detail. No historical backfill. Live success remains unverified until an agreed staff-controlled notification is observed through the existing timer.
