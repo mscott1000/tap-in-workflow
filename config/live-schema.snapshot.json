@@ -106,8 +106,10 @@
         "ClientRowID",
         "SourceMessageID",
         "SourceTimestamp",
-        "MatchDetails"
-      ]
+        "MatchDetails",
+        "VoicemailTranscript"
+      ],
+      "source": "Connected A1:O1 baseline read, approved P1 header addition and exact A1:P1 native-cell readback during the Voice transcript task. Other table snapshots retain their original provenance."
     },
     "IntakeImportLedger": {
       "sheetId": 29003001,
@@ -146,6 +148,6 @@
   "headerReadbackRanges": {
     "Clients": "A1:AM1",
     "Cases": "A1:AJ1",
-    "Communications": "A1:O1"
+    "Communications": "A1:P1"
   }
 }

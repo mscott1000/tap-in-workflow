@@ -1,3 +1,5 @@
+> **Voice transcript extension:** Complete replacement and exact user-only steps are in [VOICE_TRANSCRIPTS.md](../docs/VOICE_TRANSCRIPTS.md). The physical destination header is prepared. This extension is not installed; preserve the working call-log timer and progress.
+
 > **Current workflow:** Read [Current project](../docs/CURRENT_PROJECT.md) and [Script installation](../docs/SCRIPT_INSTALLATION.md) first. GitHub holds maintained code; the user copies only approved changed files into Apps Script. Dated live-installation notes below are historical checkpoints, not proof of today's installed code. Voice/generator copies remain candidates until reviewed.
 
 # Tap In Center integrations

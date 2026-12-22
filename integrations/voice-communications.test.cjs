@@ -4,18 +4,19 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync(__dirname+'/voice-communications.gs','utf8');
 const headers = ['CommunicationID','ContactType','Phone','Date','Time','StaffNotes','ContactLog','Status',
-  'FirstName','MiddleName','LastName','ClientRowID','SourceMessageID','SourceTimestamp','MatchDetails'];
+  'FirstName','MiddleName','LastName','ClientRowID','SourceMessageID','SourceTimestamp','MatchDetails','VoicemailTranscript'];
 const key='TIC_VOICE_SYNC_V2', sender='Google Voice <voice-noreply@google.com>';
 const BIG='900719925474099312345';
-function fixture() {
+function fixture({columns=headers}={}) {
+  const sheetHeaders=[...columns];
   let now=Date.parse('2026-10-30T12:00:00Z'), historyId=BIG, email='owner@example.invalid';
   let history=()=>({historyId}), recovery=()=>({messages:[]});
   let writeFailure=false, propertyFailure=false, metadataFailure=null, bodyFailure=null, busy=false;
-  const props=new Map(), rows=[headers], messages=new Map(), calls=[];
+  const props=new Map(), rows=[sheetHeaders], messages=new Map(), calls=[];
   let released=0, htmlReads=0, bodyReads=0, sheetReads=0, historyReads=0, createdTimers=0;
   const timers=[];
   class Clock extends Date { static now(){return now;} }
-  const sheet={getLastColumn:()=>headers.length,getLastRow:()=>rows.length,
+  const sheet={getLastColumn:()=>sheetHeaders.length,getLastRow:()=>rows.length,
     getRange:(r,c,h,w)=>({
       getValues:()=>rows.slice(r-1,r-1+h).map(a=>a.slice(c-1,c-1+w)),
       getDisplayValues:()=>rows.slice(r-1,r-1+h).map(a=>a.slice(c-1,c-1+w).map(String)),
@@ -91,6 +92,8 @@ const asObject=row=>Object.fromEntries(headers.map((h,i)=>[h,row[i]]));
  assert.equal(a.CommunicationID,'voice_one');assert.equal(a.SourceMessageID,'one');assert.equal(a.SourceTimestamp,f.now+1000);
  assert.equal(a.Status,'');assert.equal(a.ContactLog,'');assert.equal(a.ClientRowID,'');assert.match(a.StaffNotes,/Phone match/);
  assert.equal(b.ContactType,'Voicemail');assert.match(b.StaffNotes,/identity unconfirmed/);
+ assert.equal(b.VoicemailTranscript,Array(11).fill('word').join(' '));
+ assert.equal(a.VoicemailTranscript,'');
  assert(!JSON.stringify(f.rows).includes('play message'));assert.equal(f.stats.historyReads,1);
  const beforeBodies=f.stats.bodyReads;assert.equal(f.run().created,0);assert.equal(f.stats.bodyReads,beforeBodies);
  assert.equal(f.rows.length,3);
@@ -172,4 +175,45 @@ for(const kind of ['writeFailure','propertyFailure','metadataFailure','bodyFailu
  f.busy=true;assert(f.run().busy);assert.equal(f.stats.bodyReads,0);
 }
 assert.doesNotMatch(source,/GmailApp\.search|\.getMessages\(|\.markRead\(|\.markUnread\(|\.addLabel\(|\.deleteTrigger\(|\.getTranscript\(/);
-console.log('PASS: Voice metadata-only discovery, 50-ID resumable batches, no historical baseline import, bounded recovery, failure-safe checkpoints, deduplication, mailbox binding, classification, and explicit one-minute timer.');
+
+// Preserve the legacy 11-word cutoff and save only the extracted qualifying text.
+{
+ const p=fixture().ctx.TICVoice;
+ const ten=Array(10).fill('synthetic').join(' '),eleven=Array(11).fill('synthetic').join(' ');
+ const short=p.parse('New voicemail from Fictional Person.','Google Voice '+ten+' play message','','Google Voice <voice-noreply@google.com>');
+ assert.equal(short.ContactType,'Missed Call');assert.equal(short.VoicemailTranscript,'');
+ const meaningful=p.parse('New voicemail from Fictional Person.','Google Voice '+eleven+' play message Footer text','','Google Voice <voice-noreply@google.com>');
+ assert.equal(meaningful.ContactType,'Voicemail');assert.equal(meaningful.VoicemailTranscript,eleven);
+ const missed=p.parse('New missed call from Fictional Person.','Google Voice '+eleven+' play message','','Google Voice <voice-noreply@google.com>');
+ assert.equal(missed.ContactType,'Missed Call');assert.equal(missed.VoicemailTranscript,'');
+ const html=p.parse('New voicemail from Fictional Person.','','Google Voice<br>'+eleven+'<br>play message','Google Voice <voice-noreply@google.com>');
+ assert.equal(html.VoicemailTranscript,eleven);
+}
+// Plain-text voicemail stores its transcript without a second HTML read.
+{
+ const f=fixture();f.init();const text=Array(11).fill('plainfixture').join(' ');
+ const id=f.add('plain-transcript',{subject:'New voicemail from Fictional Person.',plain:'Google Voice '+text+' play message'});
+ f.history=()=>({history:f.entries([id]),historyId:BIG});
+ assert.equal(f.run().created,1);assert.equal(f.stats.htmlReads,0);
+ const row=asObject(f.rows[1]);assert.equal(row.VoicemailTranscript,text);assert(!row.StaffNotes.includes(text));
+ assert(!JSON.stringify([...f.props]).includes('plainfixture'),'Transcripts must not enter progress properties');
+ const before=f.stats.bodyReads;assert.equal(f.run().created,0);assert.equal(f.stats.bodyReads,before);
+ assert.equal(f.rows.length,2,'Transcription does not replay or duplicate existing messages');
+}
+// Keep transcript text literal at the Sheet boundary, never interpreted as a formula.
+{
+ const f=fixture();f.init();const text='=SYNTHETIC() '+Array(11).fill('formula-safe').join(' ');
+ const id=f.add('literal-transcript',{subject:'New voicemail from Fictional Person.',plain:'Google Voice '+text+' play message'});
+ f.history=()=>({history:f.entries([id]),historyId:BIG});f.run();
+ assert.equal(asObject(f.rows[1]).VoicemailTranscript,"'"+text);
+}
+// A missing transcript destination cannot consume source progress or write partial rows.
+{
+ const f=fixture({columns:headers.filter(h=>h!=='VoicemailTranscript')});
+ assert.throws(()=>f.init(),/Missing Communications column: VoicemailTranscript/);assert.equal(f.props.size,0);
+ const g=fixture();g.init();g.rows[0].pop();const before=g.props.get(key);const id=g.add('missing-column');
+ g.history=()=>({history:g.entries([id]),historyId:BIG});
+ assert.throws(()=>g.run(),/Missing Communications column: VoicemailTranscript/);
+ assert.equal(g.rows.length,1);assert.equal(g.props.get(key),before);assert.equal(g.stats.bodyReads,0);
+}
+console.log('PASS: qualifying transcript storage, Voice metadata-only discovery, 50-ID resumable batches, no historical baseline import, bounded recovery, failure-safe checkpoints, deduplication, mailbox binding, classification, and explicit one-minute timer.');

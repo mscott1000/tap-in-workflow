@@ -27,8 +27,10 @@
       "source": "integrations/voice-communications.gs",
       "project": "appsheet-intake",
       "editorFile": "voice-communications",
-      "state": "user-confirmed-live",
-      "note": "User saved PR #30 source, enabled advanced Gmail service, initialized the correct receiving mailbox, verified one new call and no duplicate on repeat, created the one-minute timer, and confirmed scheduled operation. Preserve working state/timer. Evidence: docs/VOICE_LIVE_VERIFICATION.md; not independently inspected through authenticated UI by Codex."
+      "state": "reconcile-before-replacement",
+      "note": "Original PR #30 call log is user-confirmed live with one-minute polling. Qualifying-transcript extension is prepared, not installed or live-verified. Communications!P1 VoicemailTranscript was added and read back. Reconcile any newer saved source before replacing only voice-communications. Preserve TIC_VOICE_SYNC_V2 and the existing timer; no initialization, manual ingest, trigger change or backfill. See docs/VOICE_TRANSCRIPTS.md and original evidence in docs/VOICE_LIVE_VERIFICATION.md.",
+      "installedBaselineState": "user-confirmed-live",
+      "candidateState": "tested-ready-user-installation"
     },
     {
       "source": "integrations/eligible-cases-install.gs",
