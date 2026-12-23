@@ -1,6 +1,6 @@
 # Google Voice import process
 
-Status: incremental importer implemented and synthetically tested on 2026-10-30; subsequently installed and activated by the user, who confirmed the call log works. See [live verification](VOICE_LIVE_VERIFICATION.md). The user explicitly selected **one-minute Apps Script polling**, replacing the earlier 15-second request. The original setup is retained in [VOICE_INSTALLATION.md](VOICE_INSTALLATION.md); do not repeat it. The user subsequently authorized qualifying transcript storage; that extension is prepared but not installed. Follow [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md) for the current update. Read USER_SCOPE.md before further work.
+Status: incremental importer implemented and synthetically tested on 2026-10-30; subsequently installed and activated by the user, who confirmed the call log works. See [live verification](VOICE_LIVE_VERIFICATION.md). The user explicitly selected **one-minute Apps Script polling**, replacing the earlier 15-second request. The original setup is retained in [VOICE_INSTALLATION.md](VOICE_INSTALLATION.md); do not repeat it. The user subsequently authorized qualifying transcript storage; that extension is prepared but not installed. The subsequent new-import-only per-match source-link extension is also prepared; follow [VOICE_SOURCE_LINKS.md](VOICE_SOURCE_LINKS.md) for the current complete update. Read USER_SCOPE.md before further work.
 
 ## Decision
 
@@ -18,11 +18,11 @@ Use Apps Script's advanced Gmail service for `Users.getProfile`, `Users.History.
 | Poll | Selected schedule: every one minute, explicitly chosen by the user. The 15-second and earlier five-minute proposals are superseded. Request messageAdded history since the saved historyId. Ordinary idle runs inspect only changes, not a date-window replay. The user has now created this timer and confirmed scheduled operation; do not duplicate it. |
 | Filter | Inspect message headers first. Accept only the supported Google Voice sender and missed-call/voicemail subject patterns. Only accepted notifications need body retrieval. Use Gmail internalDate for receipt-time boundaries, not the sender's Date header. |
 | Batch | Process at most 50 candidate message IDs per execution. Persist page position and message offset; continue the unfinished batch next run rather than returning to the first 50. Small Gmail history pages also bound the header work for unrelated new mail. |
-| Save | Use existing message-ID-based COMMUNICATIONID and SOURCEMESSAGEID deduplication. Append the batch to Communications and flush successfully before committing progress for that batch. Preserve current classification and blank initial STATUS. The approved extension stores extracted voicemail text of at least 11 words in VOICEMAILTRANSCRIPT; shorter or missing text stays blank. STAFFNOTES retains matching advice. |
+| Save | Use existing message-ID-based COMMUNICATIONID and SOURCEMESSAGEID deduplication. Save/flush new CommunicationMatches children before appending/flushing the Communications batch, then commit progress for that batch. Deterministic child keys deduplicate retries; existing Communications are skipped without backfill. Preserve current classification and blank initial STATUS. The approved extension stores extracted voicemail text of at least 11 words in VOICEMAILTRANSCRIPT; shorter or missing text stays blank. STAFFNOTES retains matching advice. |
 | Checkpoint | Only advance the completed history cursor after all covered pages/messages have been handled. While a page is partly processed, retain its original history anchor plus page token/offset. Progress metadata contains no message bodies or personal data. Treat Gmail history IDs as opaque decimal strings, not JavaScript Numbers. |
 | Retry | A crash before a Sheet write leaves the batch pending. A crash after the write but before checkpointing retries the same IDs; existing IDs prevent duplicate rows. An individual failed fetch stays pending or produces an explicit blocking error; it must not silently disappear behind an advanced cursor. |
 
-The implementation must establish one safe ordering: **read changes → filter → deduplicate → save/flush rows → save progress**. Do not advance to a fetched page's current mailbox historyId while earlier pages or messages remain unfinished. Do not equate a full 50-item batch with a completed scan.
+The implementation must establish one safe ordering: **read changes → filter → deduplicate → save/flush matches → save/flush Communications → save progress**. Do not advance to a fetched page's current mailbox historyId while earlier pages or messages remain unfinished. Do not equate a full 50-item batch with a completed scan.
 
 ## Recovery after a long interruption
 
@@ -47,7 +47,7 @@ This can legitimately process a large *new* backlog after a long outage, but eac
 - A new message added during pagination is covered by the current sequence or next cursor run.
 - History expiry triggers only bounded recovery after the last safe boundary; no global scan or silent reset.
 - Second-boundary messages, invalid page tokens, and large decimal history IDs preserve correct progress.
-- Read state, labels, ownership, other scripts and existing triggers are unchanged. Only qualifying transcript storage is added; deduplication prevents replay/backfill of already imported messages.
+- Read state, labels, ownership, other scripts and existing triggers are unchanged. Qualifying transcript storage and independent per-match source links are added; deduplication prevents replay/backfill of already imported messages.
 
 ## Implementation boundary
 

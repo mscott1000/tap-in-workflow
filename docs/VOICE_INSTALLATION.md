@@ -1,3 +1,5 @@
+> **Subsequent source-link update:** The current complete replacement also requires the prepared CommunicationMatches sheet. Follow [VOICE_SOURCE_LINKS.md](VOICE_SOURCE_LINKS.md); the original initial-setup procedure below remains completed reference.
+
 > **Current transcript update:** The original installation below is complete. Use [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md) for the newly approved single-file extension. Preserve the existing state/timer; do not repeat initialization or activation.
 
 # Install Google Voice polling — one minute

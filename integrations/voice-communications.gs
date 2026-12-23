@@ -56,19 +56,27 @@ var TICVoice = (function () {
       Phone:callerPhone,FirstName:p.first,MiddleName:p.middle,LastName:p.last,
       VoicemailTranscript:meaningful ? text : ''};
   }
-  function matches(record, people) {
+  function matchDetails(record, people) {
     var d = digits(record.Phone), first = name(record.FirstName), last = name(record.LastName);
     return people.filter(function (p) {
       if (d) return (p.phones || []).indexOf(d) !== -1;
       return !!first && !!last && first === name(p.first) && last === name(p.last);
     }).map(function (p) {
       var full = clean([p.first,p.middle,p.last].filter(Boolean).join(' '));
-      return (d ? 'Phone match' : 'Possible name match; phone and identity unconfirmed') +
-        (full ? ': ' + full : '') + ' — ' + p.source + ', row ' + p.row;
+      var reason = d ? 'Phone match' : 'Possible name match; phone and identity unconfirmed';
+      return {SourceTab:p.source,SourceRow:p.row,MatchedName:full,MatchReasons:reason,
+        SourceLink:p.sourceLink || '',MatchLabel:reason +
+          (full ? ': ' + full : '') + ' — ' + p.source + ', row ' + p.row};
     });
   }
-  return {headers:headers,parse:parse,matches:matches,digits:digits,phone:phone};
+  function matches(record, people) {
+    return matchDetails(record, people).map(function (m) { return m.MatchLabel; });
+  }
+  return {headers:headers,parse:parse,matches:matches,matchDetails:matchDetails,digits:digits,phone:phone};
 })();
+
+var TIC_VOICE_MATCH_HEADERS = ['MatchID','CommunicationID','MatchLabel','SourceTab',
+  'SourceRow','MatchReasons','MatchedName','SourceLink'];
 
 var TIC_VOICE_SYNC = {
   property: 'TIC_VOICE_SYNC_V2', maxMessages: 50, historyPage: 25,
@@ -89,7 +97,8 @@ function initializeTICVoiceSync() {
       console.log('Voice sync already initialized; existing progress preserved.');
       return {initialized: true, alreadyInitialized: true, created: 0};
     }
-    ticVoiceDestination_(); // Validate exact destination headers before the baseline.
+    var dest = ticVoiceDestination_(); // Validate destinations before the baseline.
+    ticVoiceMatchesDestination_(dest.book);
     var state = {version: 2, mode: 'history', anchor: ticVoiceHistoryId_(profile.historyId),
       activationAt: at, coveredAt: at, offset: 0, mailboxKey: ticVoiceMailboxKey_(profile)};
     props.setProperty(TIC_VOICE_SYNC.property, JSON.stringify(state));
@@ -113,8 +122,11 @@ function runTICVoiceIngest() {
       return {created: 0, examined: 0, more: true, mode: page.next.mode, recovery: page.reason};
     }
     var ids = page.ids, end = Math.min(ids.length, state.offset + TIC_VOICE_SYNC.maxMessages);
-    var dest = null, people = null, pending = [], deleted = 0;
-    if (end > state.offset) dest = ticVoiceDestination_();
+    var dest = null, matchDest = null, people = null, pending = [], pendingMatches = [], deleted = 0;
+    if (end > state.offset) {
+      dest = ticVoiceDestination_();
+      matchDest = ticVoiceMatchesDestination_(dest.book);
+    }
     for (var i = state.offset; i < end; i++) {
       var id = ids[i], key = 'voice_' + id;
       if (dest.existing.has(key)) continue;
@@ -145,14 +157,23 @@ function runTICVoiceIngest() {
       record.CommunicationID = key; record.SourceMessageID = id; record.SourceTimestamp = timestamp;
       record.Date = Utilities.formatDate(new Date(timestamp), 'America/Chicago', 'M/d/yy');
       record.Time = Utilities.formatDate(new Date(timestamp), 'America/Chicago', 'H:mm');
-      record.MatchDetails = TICVoice.matches(record, people).join('\n');
+      var matches = TICVoice.matchDetails(record, people);
+      record.MatchDetails = matches.map(function (m) { return m.MatchLabel; }).join('\n');
       record.StaffNotes = record.MatchDetails;
       record.ContactLog = ''; record.Status = ''; record.ClientRowID = '';
+      ticVoiceQueueMatches_(key, matches, matchDest, pendingMatches);
       pending.push(dest.headers.map(function (h) {
         var value = record[h] === undefined ? '' : record[h];
         return typeof value === 'string' && /^[=+@-]/.test(value) ? "'" + value : value;
       }));
       dest.existing.add(key);
+    }
+    // Match rows are durable before their parent. A failed parent append retries
+    // against deterministic match keys, rather than leaving an imported parent without links.
+    if (pendingMatches.length) {
+      matchDest.sheet.getRange(matchDest.sheet.getLastRow() + 1, 1,
+        pendingMatches.length, matchDest.headers.length).setValues(pendingMatches);
+      SpreadsheetApp.flush();
     }
     if (pending.length) {
       dest.sheet.getRange(dest.sheet.getLastRow() + 1, 1, pending.length, dest.headers.length).setValues(pending);
@@ -305,6 +326,45 @@ function ticVoiceDestination_() {
   return {book: book, sheet: sheet, headers: headers, existing: existing};
 }
 
+function ticVoiceMatchesDestination_(book) {
+  var sheet = book.getSheetByName('CommunicationMatches');
+  if (!sheet) throw new Error('CommunicationMatches tab is not configured.');
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  TIC_VOICE_MATCH_HEADERS.forEach(function (h) {
+    if (headers.indexOf(h) < 0) throw new Error('Missing CommunicationMatches column: ' + h);
+  });
+  var existing = new Set(sheet.getLastRow() > 1 ? sheet.getRange(2,
+    headers.indexOf('MatchID') + 1, sheet.getLastRow() - 1, 1).getDisplayValues()
+    .map(function (r) { return r[0]; }) : []);
+  return {sheet:sheet,headers:headers,existing:existing};
+}
+
+function ticVoiceQueueMatches_(communicationId, matches, dest, pending) {
+  matches.forEach(function (m) {
+    if (!m.SourceLink) throw new Error('Voice match has no source-row link; import remains pending.');
+    var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
+      JSON.stringify([communicationId,m.SourceTab,m.SourceRow,m.SourceLink]));
+    var key = 'voice_match_' + bytes.map(function (b) {
+      return ('0' + ((b + 256) % 256).toString(16)).slice(-2);
+    }).join('');
+    if (dest.existing.has(key)) return;
+    var record = {MatchID:key,CommunicationID:communicationId};
+    Object.keys(m).forEach(function (h) { record[h] = m[h]; });
+    pending.push(dest.headers.map(function (h) {
+      var value = record[h] === undefined ? '' : record[h];
+      return typeof value === 'string' && /^[=+@-]/.test(value) ? "'" + value : value;
+    }));
+    dest.existing.add(key);
+  });
+}
+
+function ticVoiceRowLink_(bookId, sheetId, row) {
+  if (!/^[A-Za-z0-9_-]+$/.test(String(bookId)) ||
+      !Number.isSafeInteger(sheetId) || sheetId < 0 || !Number.isSafeInteger(row) || row < 1)
+    throw new Error('Voice match source location is invalid; import remains pending.');
+  return 'https://docs.google.com/spreadsheets/d/' + bookId + '/edit#gid=' + sheetId + '&range=' + row + ':' + row;
+}
+
 // User-run only after baseline/test approval. Creates only this function's timer;
 // an existing Voice timer is reported rather than duplicated or silently changed.
 function enableTICVoiceMinuteTrigger() {
@@ -331,7 +391,8 @@ function inspectTICVoiceSetup() {
   var state = ticVoiceReadState_(PropertiesService.getScriptProperties());
   var profile = Gmail.Users.getProfile('me');
   if (state) ticVoiceAssertMailbox_(state, profile);
-  ticVoiceDestination_();
+  var dest = ticVoiceDestination_();
+  ticVoiceMatchesDestination_(dest.book);
   var timers = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === 'runTICVoiceIngest'; });
   var result = {gmailServiceReady: true, destinationReady: true, initialized: !!state,
     mode: state ? state.mode : 'not-initialized', voiceTimersVisibleToThisAccount: timers.length};
@@ -346,15 +407,23 @@ function ticVoicePeople_(book) {
     rows.forEach(function(r,i){
       var get=function(h){return r[heads.indexOf(h)] || '';};
       var phones=typeof TICIdentity !== 'undefined' ? TICIdentity.phones(get('Phone')) : [TICVoice.digits(get('Phone'))].filter(Boolean);
-      people.push({first:get('FirstName'),middle:get('MiddleName'),last:get('LastName'),phones:phones,source:'Clients',row:i+2});
+      people.push({first:get('FirstName'),middle:get('MiddleName'),last:get('LastName'),phones:phones,source:'Clients',row:i+2,
+        sourceLink:ticVoiceRowLink_(book.getId(),clients.getSheetId(),i+2)});
     });
   }
   // Reuse the authorized history reader: Graveyard H and Completed Call Log C:S.
   if (typeof ticHistory_ === 'function') {
     var history=ticHistory_();
+    var source = SpreadsheetApp.openById(TIC_REVIEW.sourceId), sourceSheets = {};
+    [TIC_REVIEW.graveyard,TIC_REVIEW.callLog].forEach(function (tab) {
+      var sheet = source.getSheetByName(tab);
+      if (!sheet) throw new Error('Voice match historical source tab is missing.');
+      sourceSheets[tab] = sheet.getSheetId();
+    });
     history.people.forEach(function(p){
       people.push({first:p.first || '',last:p.last || '',
-        phones:p.phones || TICIdentity.phones(p.phone),source:p.sourceTab,row:p.sourceRow});
+        phones:p.phones || TICIdentity.phones(p.phone),source:p.sourceTab,row:p.sourceRow,
+        sourceLink:ticVoiceRowLink_(source.getId(),sourceSheets[p.sourceTab],p.sourceRow)});
     });
   }
   return people;

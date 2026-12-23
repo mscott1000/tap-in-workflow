@@ -64,3 +64,13 @@ The user authorized restoring the legacy meaningful-transcription capability for
 Connected tools appended Communications!P1 = VoicemailTranscript (sheetId 29001001), applied text/wrap formatting and verified the exact A1:P1 header readback. Existing headers and record values were preserved; no transcripts were imported by tools. The running prior importer accepts the additional header and leaves it blank. No AppSheet schema refresh or display configuration was performed.
 
 The complete source, synthetic boundary/HTML/plain-text/literal-storage/deduplication/missing-header tests and user handoff are in [VOICE_TRANSCRIPTS.md](VOICE_TRANSCRIPTS.md). All eight synthetic suites and source/configuration checks passed through npm run setup; git diff --check passed. Current saved-source equality must be established before user replacement. Original call-log operation remains user-confirmed live; transcript storage is prepared only, with no live execution or installation claimed.
+
+## Communication source-row links — prepared for new imports only
+
+The user authorized per-match links and explicitly excluded existing-row backfill. Connected tools created the empty CommunicationMatches sheet (sheetId 29004001), wrote MatchID/CommunicationID/MatchLabel/SourceTab/SourceRow/MatchReasons/MatchedName/SourceLink to A1:H1 and verified native values/formatting. No operational match rows or existing record values were written. Native visual fit was not independently rendered.
+
+Maintained voice-communications now preserves each new match as an advisory child of its Communication, with its original source workbook/tab/physical-row URL resolved from runtime metadata. Clients, TIC Graveyard and Completed Call Log matching rules and existing note text are retained. Matches do not attach Communications to Clients. Child writes precede parent writes/checkpoints; deterministic match keys absorb retries. Existing parent rows remain skipped. The same complete replacement includes the approved qualifying-transcript extension.
+
+The script source and exact user-only table/Ref/inline-link instructions are in [VOICE_SOURCE_LINKS.md](VOICE_SOURCE_LINKS.md). Installation, AppSheet configuration and live behavior are not verified. No live source, function, trigger, baseline or mailbox was changed by Codex. The original call log remains user-confirmed working.
+
+Validation for the source-link preparation: all eight suites and source/configuration checks passed through npm run setup; git diff --check passed. Only the Voice runtime file changed. Exact uploaded snapshots and unrelated runtime sources are preserved.

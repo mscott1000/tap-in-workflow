@@ -28,7 +28,7 @@
       "project": "appsheet-intake",
       "editorFile": "voice-communications",
       "state": "reconcile-before-replacement",
-      "note": "Original PR #30 call log is user-confirmed live with one-minute polling. Qualifying-transcript extension is prepared, not installed or live-verified. Communications!P1 VoicemailTranscript was added and read back. Reconcile any newer saved source before replacing only voice-communications. Preserve TIC_VOICE_SYNC_V2 and the existing timer; no initialization, manual ingest, trigger change or backfill. See docs/VOICE_TRANSCRIPTS.md and original evidence in docs/VOICE_LIVE_VERIFICATION.md.",
+      "note": "Original PR #30 call log is user-confirmed live. The complete replacement now includes qualifying transcription and per-match source-row links for newly imported Communications only. CommunicationMatches!A1:H1 and Communications!P1 are created and read back. No newer source save or live feature verification is established. Reconcile any saved edits before replacing only voice-communications. Preserve TIC_VOICE_SYNC_V2 and the existing timer; no baseline reset, manual ingest, trigger change, old-row modification or backfill. Follow docs/VOICE_SOURCE_LINKS.md; transcript display steps remain in docs/VOICE_TRANSCRIPTS.md.",
       "installedBaselineState": "user-confirmed-live",
       "candidateState": "tested-ready-user-installation"
     },
