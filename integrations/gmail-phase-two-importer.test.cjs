@@ -1,3 +1,4 @@
+const nativeHeaders = require('./readable-test-headers.cjs');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
@@ -20,7 +21,7 @@ const searches = [];
 function mockSheet(rows, name) {
   return {
     getLastColumn: () => rows[0].length, getLastRow: () => rows.length,
-    getRange: (r,c,h,w) => ({getValues: () => rows.slice(r-1,r-1+h).map(row => row.slice(c-1,c-1+w)), setValue:value=>{rows[r-1][c-1]=value;}}),
+    getRange: (r,c,h,w) => ({getValues: () => rows.slice(r-1,r-1+h).map((row,i) => r+i===1 && c===1 ? nativeHeaders(name,row.slice(c-1,c-1+w)) : row.slice(c-1,c-1+w)), setValue:value=>{rows[r-1][c-1]=value;}}),
     appendRow: row => { if (name === 'Clients' && failClientAppend) throw new Error('simulated client append failure'); rows.push(row); }
   };
 }
@@ -35,7 +36,8 @@ const ctx = vm.createContext({console, Set, Map, Date, Object,
     return messages.slice(start,start+max).map(message=>message.getMessages ? message : {getMessages:()=>[message]});
   }}
 });
-vm.runInContext(source,ctx);
+vm.runInContext(fs.readFileSync(__dirname+'/column-name-map.gs','utf8'),ctx);
+    vm.runInContext(source,ctx);
 const mapped = (headers,row) => Object.fromEntries(headers.map((h,i)=>[h,row[i]]));
 assert.throws(()=>ctx.runIngest(), /simulated flush failure/);
 assert.equal(clientRows.length,2); assert.equal(identityRows.length,2);

@@ -318,7 +318,7 @@ function ticVoiceAdvance_(state, page, end, started) {
 function ticVoiceDestination_() {
   var book = SpreadsheetApp.openById(CONFIG.SHEET_ID), sheet = book.getSheetByName('Communications');
   if (!sheet) throw new Error('Communications tab is not configured.');
-  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  var headers = TICColumnNames.headers('Communications', sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]);
   TICVoice.headers.forEach(function (h) { if (headers.indexOf(h) < 0) throw new Error('Missing Communications column: ' + h); });
   var keyCol = headers.indexOf('CommunicationID') + 1;
   var existing = new Set(sheet.getLastRow() > 1 ? sheet.getRange(2, keyCol, sheet.getLastRow() - 1, 1)
@@ -329,7 +329,7 @@ function ticVoiceDestination_() {
 function ticVoiceMatchesDestination_(book) {
   var sheet = book.getSheetByName('CommunicationMatches');
   if (!sheet) throw new Error('CommunicationMatches tab is not configured.');
-  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  var headers = TICColumnNames.headers('CommunicationMatches', sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]);
   TIC_VOICE_MATCH_HEADERS.forEach(function (h) {
     if (headers.indexOf(h) < 0) throw new Error('Missing CommunicationMatches column: ' + h);
   });
@@ -403,7 +403,7 @@ function inspectTICVoiceSetup() {
 function ticVoicePeople_(book) {
   var people=[],clients=book.getSheetByName('Clients');
   if (clients && clients.getLastRow()>1) {
-    var rows=clients.getDataRange().getDisplayValues(),heads=rows.shift();
+    var rows=clients.getDataRange().getDisplayValues(),heads=TICColumnNames.headers('Clients', rows.shift());
     rows.forEach(function(r,i){
       var get=function(h){return r[heads.indexOf(h)] || '';};
       var phones=typeof TICIdentity !== 'undefined' ? TICIdentity.phones(get('Phone')) : [TICVoice.digits(get('Phone'))].filter(Boolean);

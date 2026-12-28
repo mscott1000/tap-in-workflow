@@ -25,8 +25,8 @@ function runIngest() {
     const identities = workbook.getSheetByName(CONFIG.IDENTITY_SHEET_NAME);
     const ledger = readIntakeImportLedger_(workbook.getSheetByName(CONFIG.LEDGER_SHEET_NAME));
     if (!clients || !identities) throw new Error('Clients or ClientIdentities tab not found');
-    const clientHeaders = clients.getRange(1, 1, 1, clients.getLastColumn()).getValues()[0];
-    const identityHeaders = identities.getRange(1, 1, 1, identities.getLastColumn()).getValues()[0];
+    const clientHeaders = TICColumnNames.headers('Clients', clients.getRange(1, 1, 1, clients.getLastColumn()).getValues()[0]);
+    const identityHeaders = TICColumnNames.headers('ClientIdentities', identities.getRange(1, 1, 1, identities.getLastColumn()).getValues()[0]);
     requireColumns_(clientHeaders, ['ClientID', 'ClientRowID', 'FirstName', 'LastName', 'MiddleName', 'DOB', 'Phone', 'Email', 'Address', 'Gender', 'Race', 'Location', 'ReasonMissingCourtCategory', 'ReferralSource', 'Notes', 'ClientPhase', 'ClientStatus', 'TICWeek'], 'Clients');
     requireColumns_(identityHeaders, ['ClientID', 'CurrentClientRowID', 'FirstName', 'LastName', 'ClientStatus'], 'ClientIdentities');
 

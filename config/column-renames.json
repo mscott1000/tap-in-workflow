@@ -1,0 +1,2250 @@
+{
+  "schemaVersion": 1,
+  "sourceAppVersion": "1.000716",
+  "state": "prepared-not-applied",
+  "note": "Curated approved field-name metadata only; no operational rows or source emails.",
+  "displayException": {
+    "table": "Clients",
+    "oldName": "CaseNumbersDisplay",
+    "columnName": "Summary of Cases for this TIC Week",
+    "displayName": "Cases for this TIC Week"
+  },
+  "retiredCaseColumns": [
+    "ResearchStatus",
+    "ResearchNotes"
+  ],
+  "physicalNames": {
+    "ClientIdentities": {
+      "ClientID": "ClientID",
+      "FirstName": "First Name",
+      "LastName": "Last Name",
+      "MiddleName": "Middle",
+      "DOB": "DOB",
+      "Phone": "Phone #",
+      "Email": "Email",
+      "Address": "Address",
+      "ClientStage": "ClientStage",
+      "ClientStatus": "Status",
+      "CurrentClientRowID": "CurrentClientRowID",
+      "TICWeek": "TIC Week",
+      "FirstContactDate": "Initial Contact",
+      "PrimaryService": "Primary Service",
+      "TICStaff": "TIC Staff",
+      "PriorTICClient": "Prior Client?",
+      "PriorTICClientReason": "Prior TIC Client Reason",
+      "Log": "Log",
+      "EligibleNotes": "Eligible - Notes",
+      "IneligibleNotes": "Ineligible - Notes",
+      "DateFormSubmitted": "Date Form Submitted",
+      "Race": "Race",
+      "Gender": "Gender",
+      "Location": "Location",
+      "ReferralSource": "Referral Source",
+      "ReferToTBP": "Refer to TBP?",
+      "ReferToHolland": "Refer to Holland?",
+      "ConsentToRequest": "ConsentToRequest",
+      "AddressConfirmed": "AddressConfirmed",
+      "EligibleCases": "Eligible Cases",
+      "IneligibleCases": "Ineligible Cases",
+      "City": "City",
+      "State": "State",
+      "ZipCode": "Zip Code",
+      "CourtDateObtained": "Court Date Obtained",
+      "PrimaryContactMethod": "Primary Contact Method",
+      "ContactHistory": "Contact History",
+      "OnlineForm": "Online Form?",
+      "PhoneNumber": "Phone Number",
+      "MailingAddress": "Mailing Address",
+      "EmailAddress": "Email Address",
+      "Notes": "Notes",
+      "ContactLog": "Legacy Contact Log"
+    },
+    "Cases": {
+      "CaseID": "CaseID",
+      "ClientID": "Client Identity",
+      "ClientRowID": "ClientRowID",
+      "Jurisdiction": "Jurisdiction",
+      "CaseNumber": "Case #",
+      "CaseKey": "CaseKey",
+      "AttorneyStatus": "Attorney Status",
+      "Eligible": "Eligible",
+      "CasePhase": "Phase",
+      "CaseStatus": "Status",
+      "ReasonMissingCourtCategory": "ReasonMissingCourtCategory",
+      "ReasonMissingCourtText": "ReasonMissingCourtText",
+      "NumberOfCounts": "# of Counts",
+      "ChargeType": "Charge Type",
+      "ChargeClass": "Charge Class",
+      "ChargeText": "Charge Text",
+      "ChargeCategory": "Charge Category",
+      "BondAmount": "Bond Amount",
+      "AttorneyName": "Attorney Name",
+      "Division": "Division",
+      "WarrantIssueDate": "Warrant Issue Date",
+      "PriorTICRecall": "Prior TIC Recall?",
+      "PAOnCall": "PA On Call",
+      "PAConsent": "PA Consent",
+      "WarrantRecalled": "Warrant Recalled?",
+      "NextCourtDate": "Next Court Date",
+      "CaseLink": "Case Link",
+      "RequestSentDate": "Request Sent Date",
+      "ClientNotifiedDate": "Client Notified Date",
+      "NotificationMethod": "Notification Method",
+      "NotificationNotes": "NotificationNotes",
+      "ContactLog": "Legacy Contact Log",
+      "CurrentTask": "Current task",
+      "IncludeInClerkPDF": "IncludeInClerkPDF"
+    },
+    "Interactions": {
+      "InteractionID": "InteractionID",
+      "ClientID": "ClientID",
+      "ClientRowID": "ClientRowID",
+      "ContactDate": "ContactDate",
+      "ContactMethod": "Method",
+      "StaffEmail": "StaffEmail",
+      "Notes": "Notes",
+      "NextSteps": "NextSteps",
+      "StaffName": "Staff member",
+      "CommunicationID": "CommunicationID"
+    },
+    "HistoricalCaseIndex": {
+      "HistoricalID": "HistoricalID",
+      "CaseKey": "CaseKey",
+      "CaseNumber": "CaseNumber",
+      "Court": "Court",
+      "SourceTab": "SourceTab",
+      "SourceRecord": "SourceRecord",
+      "SubmissionHistoryStatus": "SubmissionHistoryStatus"
+    },
+    "ExportSelections": {
+      "SelectionID": "SelectionID",
+      "StaffEmail": "StaffEmail",
+      "CaseID": "CaseID",
+      "SelectedAt": "SelectedAt",
+      "ExportBatchID": "ExportBatchID"
+    },
+    "CaseMatchCandidates": {
+      "CandidateID": "CandidateID",
+      "CaseID": "CaseID",
+      "SourceTab": "SourceTab",
+      "SourceRow": "SourceRow",
+      "MatchReason": "MatchReason",
+      "SubmissionStatus": "SubmissionStatus",
+      "Decision": "Decision",
+      "ReviewedBy": "ReviewedBy",
+      "ReviewedAt": "ReviewedAt",
+      "SourceFingerprint": "SourceFingerprint"
+    },
+    "IdentityCandidates": {
+      "CandidateID": "CandidateID",
+      "ClientRowID": "Client",
+      "SourceTab": "Source",
+      "SourceRow": "SourceRow",
+      "MatchReasons": "Match Info",
+      "CandidateClientID": "CandidateClientID",
+      "Decision": "Decision",
+      "ReviewedBy": "ReviewedBy",
+      "ReviewedAt": "ReviewedAt",
+      "SourceFingerprint": "SourceFingerprint"
+    },
+    "Clients": {
+      "ClientID": "ClientID",
+      "ClientRowID": "ClientRowID",
+      "FirstName": "First Name",
+      "LastName": "Last Name",
+      "MiddleName": "Middle",
+      "DOB": "DOB",
+      "Phone": "Phone",
+      "Email": "Email",
+      "Address": "Address",
+      "ClientPhase": "ClientPhase",
+      "ClientStatus": "Status",
+      "CurrentClientRowID": "CurrentClientRowID",
+      "TICWeek": "TIC Week",
+      "FirstContactDate": "First Contact Date",
+      "PrimaryService": "PrimaryService",
+      "TICStaff": "TIC Staff",
+      "ReasonMissingCourtCategory": "Reason for FTA",
+      "ReasonMissingCourtText": "Reason",
+      "PriorTICClient": "Previous Client Check",
+      "PriorTICClientReason": "Previous Client Info",
+      "Staff Notes": "Staff Notes",
+      "EligibleNotes": "Eligible Notes",
+      "IneligibleNotes": "Ineligible Notes",
+      "DateFormSubmitted": "DateFormSubmitted",
+      "Race": "Race",
+      "Gender": "Gender",
+      "Location": "Location",
+      "ReferralSource": "ReferralSource",
+      "ReferToHolland": "Refer to Holland?",
+      "ConsentToRequest": "ConsentToRequest",
+      "EligibleCases": "Eligible Cases",
+      "IneligibleCases": "Ineligible Cases",
+      "CourtDateObtained": "CourtDateObtained",
+      "PrimaryContactMethod": "Primary Contact Method",
+      "OnlineForm": "Did intake form?",
+      "Notes": "Notes from Intake",
+      "ContactLog": "Legacy Contact Log",
+      "CaseGenerationRequestedAt": "CaseGenerationRequestedAt",
+      "Court Contact": "Court Contact"
+    },
+    "StatusPhaseMap": {
+      "CASESTATUS": "CASESTATUS",
+      "DISPLAYPHASE": "DISPLAYPHASE"
+    },
+    "PhaseBoardRows": {
+      "BOARDROWID": "BOARDROWID",
+      "DISPLAYPHASE": "DISPLAYPHASE",
+      "ROWTYPE": "ROWTYPE",
+      "CLIENTROWID": "CLIENTROWID",
+      "CASEID": "CASEID",
+      "SORTORDER": "SORTORDER"
+    },
+    "Communications": {
+      "CommunicationID": "CommunicationID",
+      "ContactType": "Contact Type",
+      "Phone": "Phone",
+      "Date": "Date",
+      "Time": "Time",
+      "StaffNotes": "Staff Notes",
+      "ContactLog": "ContactLog",
+      "Status": "Status",
+      "FirstName": "First Name",
+      "MiddleName": "Middle",
+      "LastName": "Last Name",
+      "ClientRowID": "ClientRowID",
+      "SourceMessageID": "SourceMessageID",
+      "SourceTimestamp": "SourceTimestamp",
+      "MatchDetails": "MatchDetails",
+      "VoicemailTranscript": "Voicemail Text"
+    },
+    "CommunicationMatches": {
+      "MatchID": "MatchID",
+      "CommunicationID": "CommunicationID",
+      "MatchLabel": "MatchLabel",
+      "SourceTab": "SourceTab",
+      "SourceRow": "SourceRow",
+      "MatchReasons": "MatchReasons",
+      "MatchedName": "MatchedName",
+      "SourceLink": "SourceLink"
+    }
+  },
+  "appFields": [
+    {
+      "table": "ClientIdentities",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ClientID",
+      "columnName": "ClientID",
+      "displayName": "ClientID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "FirstName",
+      "columnName": "First Name",
+      "displayName": "First Name",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "LastName",
+      "columnName": "Last Name",
+      "displayName": "Last Name",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "MiddleName",
+      "columnName": "Middle",
+      "displayName": "Middle",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "DOB",
+      "columnName": "DOB",
+      "displayName": "DOB",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Phone",
+      "columnName": "Phone #",
+      "displayName": "Phone #",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Email",
+      "columnName": "Email",
+      "displayName": "Email",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Address",
+      "columnName": "Address",
+      "displayName": "Address",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ClientStage",
+      "columnName": "ClientStage",
+      "displayName": "ClientStage",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ClientStatus",
+      "columnName": "Status",
+      "displayName": "Status",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "CurrentClientRowID",
+      "columnName": "CurrentClientRowID",
+      "displayName": "CurrentClientRowID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "TICWeek",
+      "columnName": "TIC Week",
+      "displayName": "TIC Week",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "FirstContactDate",
+      "columnName": "Initial Contact",
+      "displayName": "Initial Contact",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "PrimaryService",
+      "columnName": "Primary Service",
+      "displayName": "Primary Service",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "TICStaff",
+      "columnName": "TIC Staff",
+      "displayName": "TIC Staff",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "PriorTICClient",
+      "columnName": "Prior Client?",
+      "displayName": "Prior Client?",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "PriorTICClientReason",
+      "columnName": "Prior TIC Client Reason",
+      "displayName": "Prior TIC Client Reason",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Log",
+      "columnName": "Log",
+      "displayName": "Log",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "EligibleNotes",
+      "columnName": "Eligible - Notes",
+      "displayName": "Eligible - Notes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "IneligibleNotes",
+      "columnName": "Ineligible - Notes",
+      "displayName": "Ineligible - Notes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "DateFormSubmitted",
+      "columnName": "Date Form Submitted",
+      "displayName": "Date Form Submitted",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Race",
+      "columnName": "Race",
+      "displayName": "Race",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Gender",
+      "columnName": "Gender",
+      "displayName": "Gender",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Location",
+      "columnName": "Location",
+      "displayName": "Location",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ReferralSource",
+      "columnName": "Referral Source",
+      "displayName": "Referral Source",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ReferToTBP",
+      "columnName": "Refer to TBP?",
+      "displayName": "Refer to TBP?",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ReferToHolland",
+      "columnName": "Refer to Holland?",
+      "displayName": "Refer to Holland?",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ConsentToRequest",
+      "columnName": "ConsentToRequest",
+      "displayName": "ConsentToRequest",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "AddressConfirmed",
+      "columnName": "AddressConfirmed",
+      "displayName": "AddressConfirmed",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "EligibleCases",
+      "columnName": "Eligible Cases",
+      "displayName": "Eligible Cases",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "IneligibleCases",
+      "columnName": "Ineligible Cases",
+      "displayName": "Ineligible Cases",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "City",
+      "columnName": "City",
+      "displayName": "City",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "State",
+      "columnName": "State",
+      "displayName": "State",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ZipCode",
+      "columnName": "Zip Code",
+      "displayName": "Zip Code",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "CourtDateObtained",
+      "columnName": "Court Date Obtained",
+      "displayName": "Court Date Obtained",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "PrimaryContactMethod",
+      "columnName": "Primary Contact Method",
+      "displayName": "Primary Contact Method",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ContactHistory",
+      "columnName": "Contact History",
+      "displayName": "Contact History",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "OnlineForm",
+      "columnName": "Online Form?",
+      "displayName": "Online Form?",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "PhoneNumber",
+      "columnName": "Phone Number",
+      "displayName": "Phone Number",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "MailingAddress",
+      "columnName": "Mailing Address",
+      "displayName": "Mailing Address",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "EmailAddress",
+      "columnName": "Email Address",
+      "displayName": "Email Address",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Notes",
+      "columnName": "Notes",
+      "displayName": "Notes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "ContactLog",
+      "columnName": "Legacy Contact Log",
+      "displayName": "Legacy Contact Log",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "_ComputedName",
+      "columnName": "Name",
+      "displayName": "Name",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "WorkflowStage",
+      "columnName": "Current Phase",
+      "displayName": "Current Phase",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Related Cases",
+      "columnName": "Related Cases",
+      "displayName": "Related Cases",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Related Interactions",
+      "columnName": "Related Interactions",
+      "displayName": "Related Interactions",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "ClientIdentities",
+      "oldName": "Related Clients",
+      "columnName": "Related Clients",
+      "displayName": "Related Clients",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "CaseID",
+      "columnName": "CaseID",
+      "displayName": "CaseID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientID",
+      "columnName": "Client Identity",
+      "displayName": "Client Identity",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientRowID",
+      "columnName": "ClientRowID",
+      "displayName": "ClientRowID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "Jurisdiction",
+      "columnName": "Jurisdiction",
+      "displayName": "Jurisdiction",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "CaseNumber",
+      "columnName": "Case #",
+      "displayName": "Case #",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "CaseKey",
+      "columnName": "CaseKey",
+      "displayName": "CaseKey",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "AttorneyStatus",
+      "columnName": "Attorney Status",
+      "displayName": "Attorney Status",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ResearchStatus",
+      "columnName": null,
+      "displayName": null,
+      "virtual": false,
+      "state": "retire-app-definition"
+    },
+    {
+      "table": "Cases",
+      "oldName": "Eligible",
+      "columnName": "Eligible",
+      "displayName": "Eligible",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ResearchNotes",
+      "columnName": null,
+      "displayName": null,
+      "virtual": false,
+      "state": "retire-app-definition"
+    },
+    {
+      "table": "Cases",
+      "oldName": "CasePhase",
+      "columnName": "Phase",
+      "displayName": "Phase",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "CaseStatus",
+      "columnName": "Status",
+      "displayName": "Status",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ReasonMissingCourtCategory",
+      "columnName": "ReasonMissingCourtCategory",
+      "displayName": "ReasonMissingCourtCategory",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ReasonMissingCourtText",
+      "columnName": "ReasonMissingCourtText",
+      "displayName": "ReasonMissingCourtText",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "NumberOfCounts",
+      "columnName": "# of Counts",
+      "displayName": "# of Counts",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ChargeType",
+      "columnName": "Charge Type",
+      "displayName": "Charge Type",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ChargeClass",
+      "columnName": "Charge Class",
+      "displayName": "Charge Class",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ChargeText",
+      "columnName": "Charge Text",
+      "displayName": "Charge Text",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ChargeCategory",
+      "columnName": "Charge Category",
+      "displayName": "Charge Category",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "BondAmount",
+      "columnName": "Bond Amount",
+      "displayName": "Bond Amount",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "AttorneyName",
+      "columnName": "Attorney Name",
+      "displayName": "Attorney Name",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "Division",
+      "columnName": "Division",
+      "displayName": "Division",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "WarrantIssueDate",
+      "columnName": "Warrant Issue Date",
+      "displayName": "Warrant Issue Date",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "PriorTICRecall",
+      "columnName": "Prior TIC Recall?",
+      "displayName": "Prior TIC Recall?",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "PAOnCall",
+      "columnName": "PA On Call",
+      "displayName": "PA On Call",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "PAConsent",
+      "columnName": "PA Consent",
+      "displayName": "PA Consent",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "WarrantRecalled",
+      "columnName": "Warrant Recalled?",
+      "displayName": "Warrant Recalled?",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "NextCourtDate",
+      "columnName": "Next Court Date",
+      "displayName": "Next Court Date",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "CaseLink",
+      "columnName": "Case Link",
+      "displayName": "Case Link",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "RequestSentDate",
+      "columnName": "Request Sent Date",
+      "displayName": "Request Sent Date",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientNotifiedDate",
+      "columnName": "Client Notified Date",
+      "displayName": "Client Notified Date",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "NotificationMethod",
+      "columnName": "Notification Method",
+      "displayName": "Notification Method",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "NotificationNotes",
+      "columnName": "NotificationNotes",
+      "displayName": "NotificationNotes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ContactLog",
+      "columnName": "Legacy Contact Log",
+      "displayName": "Legacy Contact Log",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "CurrentTask",
+      "columnName": "Current task",
+      "displayName": "Current task",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "IncludeInClerkPDF",
+      "columnName": "IncludeInClerkPDF",
+      "displayName": "IncludeInClerkPDF",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientTICWeek",
+      "columnName": "TIC Week",
+      "displayName": "TIC Week",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientName",
+      "columnName": "Name",
+      "displayName": "Name",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientDOB",
+      "columnName": "Identity DOB",
+      "displayName": "Identity DOB",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientPhone",
+      "columnName": "Phone #",
+      "displayName": "Phone #",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientAddress",
+      "columnName": "Identity Address",
+      "displayName": "Identity Address",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientEmail",
+      "columnName": "Email",
+      "displayName": "Email",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientService",
+      "columnName": "Primary Service",
+      "displayName": "Primary Service",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientStaff",
+      "columnName": "TIC Staff",
+      "displayName": "TIC Staff",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientHolland",
+      "columnName": "Refer to Holland?",
+      "displayName": "Refer to Holland?",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ClientLog",
+      "columnName": "Log",
+      "displayName": "Log",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "Related ExportSelections",
+      "columnName": "Related ExportSelections",
+      "displayName": "Related ExportSelections",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "ContactHistoryEntries",
+      "columnName": "Contact Log",
+      "displayName": "Contact Log",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "RepeatCaseAlert",
+      "columnName": "Case number review",
+      "displayName": "Case number review",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "Related CaseMatchCandidates",
+      "columnName": "Related CaseMatchCandidates",
+      "displayName": "Related CaseMatchCandidates",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "Related PhaseBoardRows",
+      "columnName": "Related PhaseBoardRows",
+      "displayName": "Related PhaseBoardRows",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "HistoryCheckInput",
+      "columnName": "HistoryCheckInput",
+      "displayName": "HistoryCheckInput",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "RepeatCaseCheck",
+      "columnName": "Repeat Case Check",
+      "displayName": "Repeat Case Check",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "RepeatCaseMatches",
+      "columnName": "Repeat Case Matches",
+      "displayName": "Repeat Case Matches",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "Client",
+      "columnName": "Client",
+      "displayName": "Client",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "DOB",
+      "columnName": "DOB",
+      "displayName": "DOB",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Cases",
+      "oldName": "Address",
+      "columnName": "Address",
+      "displayName": "Address",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "InteractionID",
+      "columnName": "InteractionID",
+      "displayName": "InteractionID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "ClientID",
+      "columnName": "ClientID",
+      "displayName": "ClientID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "ClientRowID",
+      "columnName": "ClientRowID",
+      "displayName": "ClientRowID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "ContactDate",
+      "columnName": "ContactDate",
+      "displayName": "ContactDate",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "ContactMethod",
+      "columnName": "Method",
+      "displayName": "Method",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "StaffEmail",
+      "columnName": "StaffEmail",
+      "displayName": "StaffEmail",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "Notes",
+      "columnName": "Notes",
+      "displayName": "Notes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "NextSteps",
+      "columnName": "NextSteps",
+      "displayName": "NextSteps",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "StaffName",
+      "columnName": "Staff member",
+      "displayName": "Staff member",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Interactions",
+      "oldName": "CommunicationID",
+      "columnName": "CommunicationID",
+      "displayName": "CommunicationID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "HistoricalCaseIndex",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "HistoricalCaseIndex",
+      "oldName": "HistoricalID",
+      "columnName": "HistoricalID",
+      "displayName": "HistoricalID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "HistoricalCaseIndex",
+      "oldName": "CaseKey",
+      "columnName": "CaseKey",
+      "displayName": "CaseKey",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "HistoricalCaseIndex",
+      "oldName": "CaseNumber",
+      "columnName": "CaseNumber",
+      "displayName": "CaseNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "HistoricalCaseIndex",
+      "oldName": "Court",
+      "columnName": "Court",
+      "displayName": "Court",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "HistoricalCaseIndex",
+      "oldName": "SourceTab",
+      "columnName": "SourceTab",
+      "displayName": "SourceTab",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "HistoricalCaseIndex",
+      "oldName": "SourceRecord",
+      "columnName": "SourceRecord",
+      "displayName": "SourceRecord",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "HistoricalCaseIndex",
+      "oldName": "SubmissionHistoryStatus",
+      "columnName": "SubmissionHistoryStatus",
+      "displayName": "SubmissionHistoryStatus",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ExportSelections",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ExportSelections",
+      "oldName": "SelectionID",
+      "columnName": "SelectionID",
+      "displayName": "SelectionID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ExportSelections",
+      "oldName": "StaffEmail",
+      "columnName": "StaffEmail",
+      "displayName": "StaffEmail",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ExportSelections",
+      "oldName": "CaseID",
+      "columnName": "CaseID",
+      "displayName": "CaseID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ExportSelections",
+      "oldName": "SelectedAt",
+      "columnName": "SelectedAt",
+      "displayName": "SelectedAt",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "ExportSelections",
+      "oldName": "ExportBatchID",
+      "columnName": "ExportBatchID",
+      "displayName": "ExportBatchID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "CandidateID",
+      "columnName": "CandidateID",
+      "displayName": "CandidateID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "CaseID",
+      "columnName": "CaseID",
+      "displayName": "CaseID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "SourceTab",
+      "columnName": "SourceTab",
+      "displayName": "SourceTab",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "SourceRow",
+      "columnName": "SourceRow",
+      "displayName": "SourceRow",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "MatchReason",
+      "columnName": "MatchReason",
+      "displayName": "MatchReason",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "SubmissionStatus",
+      "columnName": "SubmissionStatus",
+      "displayName": "SubmissionStatus",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "Decision",
+      "columnName": "Decision",
+      "displayName": "Decision",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "ReviewedBy",
+      "columnName": "ReviewedBy",
+      "displayName": "ReviewedBy",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "ReviewedAt",
+      "columnName": "ReviewedAt",
+      "displayName": "ReviewedAt",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "SourceFingerprint",
+      "columnName": "SourceFingerprint",
+      "displayName": "SourceFingerprint",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "SourceLink",
+      "columnName": "Open Matched Record",
+      "displayName": "Open Matched Record",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "CaseMatchCandidates",
+      "oldName": "MatchLabel",
+      "columnName": "Match",
+      "displayName": "Match",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "CandidateID",
+      "columnName": "CandidateID",
+      "displayName": "CandidateID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "ClientRowID",
+      "columnName": "Client",
+      "displayName": "Client",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "SourceTab",
+      "columnName": "Source",
+      "displayName": "Source",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "SourceRow",
+      "columnName": "SourceRow",
+      "displayName": "SourceRow",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "MatchReasons",
+      "columnName": "Match Info",
+      "displayName": "Match Info",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "CandidateClientID",
+      "columnName": "CandidateClientID",
+      "displayName": "CandidateClientID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "Decision",
+      "columnName": "Decision",
+      "displayName": "Decision",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "ReviewedBy",
+      "columnName": "ReviewedBy",
+      "displayName": "ReviewedBy",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "ReviewedAt",
+      "columnName": "ReviewedAt",
+      "displayName": "ReviewedAt",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "SourceFingerprint",
+      "columnName": "SourceFingerprint",
+      "displayName": "SourceFingerprint",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "SourceLink",
+      "columnName": "Open Historical Record",
+      "displayName": "Open Historical Record",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "IdentityCandidates",
+      "oldName": "MatchLabel",
+      "columnName": "Match",
+      "displayName": "Match",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ClientID",
+      "columnName": "ClientID",
+      "displayName": "ClientID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ClientRowID",
+      "columnName": "ClientRowID",
+      "displayName": "ClientRowID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "FirstName",
+      "columnName": "First Name",
+      "displayName": "First Name",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "LastName",
+      "columnName": "Last Name",
+      "displayName": "Last Name",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "MiddleName",
+      "columnName": "Middle",
+      "displayName": "Middle",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "DOB",
+      "columnName": "DOB",
+      "displayName": "DOB",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Phone",
+      "columnName": "Phone",
+      "displayName": "Phone",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Email",
+      "columnName": "Email",
+      "displayName": "Email",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Address",
+      "columnName": "Address",
+      "displayName": "Address",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ClientPhase",
+      "columnName": "ClientPhase",
+      "displayName": "ClientPhase",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ClientStatus",
+      "columnName": "Status",
+      "displayName": "Status",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "CurrentClientRowID",
+      "columnName": "CurrentClientRowID",
+      "displayName": "CurrentClientRowID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "TICWeek",
+      "columnName": "TIC Week",
+      "displayName": "TIC Week",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "FirstContactDate",
+      "columnName": "First Contact Date",
+      "displayName": "First Contact Date",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "PrimaryService",
+      "columnName": "PrimaryService",
+      "displayName": "PrimaryService",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "TICStaff",
+      "columnName": "TIC Staff",
+      "displayName": "TIC Staff",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ReasonMissingCourtCategory",
+      "columnName": "Reason for FTA",
+      "displayName": "Reason for FTA",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ReasonMissingCourtText",
+      "columnName": "Reason",
+      "displayName": "Reason",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "PriorTICClient",
+      "columnName": "Previous Client Check",
+      "displayName": "Previous Client Check",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "PriorTICClientReason",
+      "columnName": "Previous Client Info",
+      "displayName": "Previous Client Info",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Staff Notes",
+      "columnName": "Staff Notes",
+      "displayName": "Staff Notes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "EligibleNotes",
+      "columnName": "Eligible Notes",
+      "displayName": "Eligible Notes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "IneligibleNotes",
+      "columnName": "Ineligible Notes",
+      "displayName": "Ineligible Notes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "DateFormSubmitted",
+      "columnName": "DateFormSubmitted",
+      "displayName": "DateFormSubmitted",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Race",
+      "columnName": "Race",
+      "displayName": "Race",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Gender",
+      "columnName": "Gender",
+      "displayName": "Gender",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Location",
+      "columnName": "Location",
+      "displayName": "Location",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ReferralSource",
+      "columnName": "ReferralSource",
+      "displayName": "ReferralSource",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ReferToHolland",
+      "columnName": "Refer to Holland?",
+      "displayName": "Refer to Holland?",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ConsentToRequest",
+      "columnName": "ConsentToRequest",
+      "displayName": "ConsentToRequest",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "EligibleCases",
+      "columnName": "Eligible Cases",
+      "displayName": "Eligible Cases",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "IneligibleCases",
+      "columnName": "Ineligible Cases",
+      "displayName": "Ineligible Cases",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "CourtDateObtained",
+      "columnName": "CourtDateObtained",
+      "displayName": "CourtDateObtained",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "PrimaryContactMethod",
+      "columnName": "Primary Contact Method",
+      "displayName": "Primary Contact Method",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "OnlineForm",
+      "columnName": "Did intake form?",
+      "displayName": "Did intake form?",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Notes",
+      "columnName": "Notes from Intake",
+      "displayName": "Notes from Intake",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "ContactLog",
+      "columnName": "Legacy Contact Log",
+      "displayName": "Legacy Contact Log",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "CaseGenerationRequestedAt",
+      "columnName": "CaseGenerationRequestedAt",
+      "displayName": "CaseGenerationRequestedAt",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Court Contact",
+      "columnName": "Court Contact",
+      "displayName": "Court Contact",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "_ComputedName",
+      "columnName": "Client",
+      "displayName": "Client",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Related Cases",
+      "columnName": "Cases for this TIC Week",
+      "displayName": "Cases for this TIC Week",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "PRIOR CASES",
+      "columnName": "Prior Cases",
+      "displayName": "Prior Cases",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Related Interactions",
+      "columnName": "Contact History",
+      "displayName": "Contact History",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Related IdentityCandidates",
+      "columnName": "Possible Prior Client",
+      "displayName": "Possible Prior Client",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "Related PhaseBoardRows",
+      "columnName": "Related PhaseBoardRows",
+      "displayName": "Related PhaseBoardRows",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "HistoryCheckInput",
+      "columnName": "HistoryCheckInput",
+      "displayName": "HistoryCheckInput",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "PreviousClientMatches",
+      "columnName": "Previous Client Matches",
+      "displayName": "Previous Client Matches",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Clients",
+      "oldName": "CaseNumbersDisplay",
+      "columnName": "Summary of Cases for this TIC Week",
+      "displayName": "Cases for this TIC Week",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "StatusPhaseMap",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "StatusPhaseMap",
+      "oldName": "CASESTATUS",
+      "columnName": "CASESTATUS",
+      "displayName": "CASESTATUS",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "StatusPhaseMap",
+      "oldName": "DISPLAYPHASE",
+      "columnName": "DISPLAYPHASE",
+      "displayName": "DISPLAYPHASE",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "BOARDROWID",
+      "columnName": "BOARDROWID",
+      "displayName": "BOARDROWID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "DISPLAYPHASE",
+      "columnName": "DISPLAYPHASE",
+      "displayName": "DISPLAYPHASE",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "ROWTYPE",
+      "columnName": "ROWTYPE",
+      "displayName": "ROWTYPE",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "CLIENTROWID",
+      "columnName": "CLIENTROWID",
+      "displayName": "CLIENTROWID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "CASEID",
+      "columnName": "CASEID",
+      "displayName": "CASEID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "SORTORDER",
+      "columnName": "SORTORDER",
+      "displayName": "SORTORDER",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "CLIENTSORT",
+      "columnName": "CLIENTSORT",
+      "displayName": "CLIENTSORT",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "ROWLABEL",
+      "columnName": "ROWLABEL",
+      "displayName": "ROWLABEL",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "ROWSTATUS",
+      "columnName": "ROWSTATUS",
+      "displayName": "ROWSTATUS",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "PhaseBoardRows",
+      "oldName": "CASESORT",
+      "columnName": "CASESORT",
+      "displayName": "CASESORT",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "CommunicationID",
+      "columnName": "CommunicationID",
+      "displayName": "CommunicationID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "ContactType",
+      "columnName": "Contact Type",
+      "displayName": "Contact Type",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "Phone",
+      "columnName": "Phone",
+      "displayName": "Phone",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "Date",
+      "columnName": "Date",
+      "displayName": "Date",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "Time",
+      "columnName": "Time",
+      "displayName": "Time",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "StaffNotes",
+      "columnName": "Staff Notes",
+      "displayName": "Staff Notes",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "ContactLog",
+      "columnName": "ContactLog",
+      "displayName": "ContactLog",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "Status",
+      "columnName": "Status",
+      "displayName": "Status",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "FirstName",
+      "columnName": "First Name",
+      "displayName": "First Name",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "MiddleName",
+      "columnName": "Middle",
+      "displayName": "Middle",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "LastName",
+      "columnName": "Last Name",
+      "displayName": "Last Name",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "ClientRowID",
+      "columnName": "ClientRowID",
+      "displayName": "ClientRowID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "SourceMessageID",
+      "columnName": "SourceMessageID",
+      "displayName": "SourceMessageID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "SourceTimestamp",
+      "columnName": "SourceTimestamp",
+      "displayName": "SourceTimestamp",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "MatchDetails",
+      "columnName": "MatchDetails",
+      "displayName": "MatchDetails",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "Voicemail Text",
+      "columnName": "Voicemail Text",
+      "displayName": "Voicemail Text",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "_ComputedName",
+      "columnName": "Client",
+      "displayName": "Client",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "Related Interactions",
+      "columnName": "Related Interactions",
+      "displayName": "Related Interactions",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "CommunicationContacts",
+      "columnName": "Contact Log",
+      "displayName": "Contact Log",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "StaffNotesPreview",
+      "columnName": "Staff Notes Preview",
+      "displayName": "Staff Notes Preview",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "Communications",
+      "oldName": "Related CommunicationMatches",
+      "columnName": "Related CommunicationMatches",
+      "displayName": "Related CommunicationMatches",
+      "virtual": true,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "_RowNumber",
+      "columnName": "_RowNumber",
+      "displayName": "_RowNumber",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "MatchID",
+      "columnName": "MatchID",
+      "displayName": "MatchID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "CommunicationID",
+      "columnName": "CommunicationID",
+      "displayName": "CommunicationID",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "MatchLabel",
+      "columnName": "MatchLabel",
+      "displayName": "MatchLabel",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "SourceTab",
+      "columnName": "SourceTab",
+      "displayName": "SourceTab",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "SourceRow",
+      "columnName": "SourceRow",
+      "displayName": "SourceRow",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "MatchReasons",
+      "columnName": "MatchReasons",
+      "displayName": "MatchReasons",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "MatchedName",
+      "columnName": "MatchedName",
+      "displayName": "MatchedName",
+      "virtual": false,
+      "state": "keep"
+    },
+    {
+      "table": "CommunicationMatches",
+      "oldName": "SourceLink",
+      "columnName": "SourceLink",
+      "displayName": "SourceLink",
+      "virtual": false,
+      "state": "keep"
+    }
+  ]
+}
