@@ -1,9 +1,10 @@
+const nativeHeaders = require('./readable-test-headers.cjs');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const core = fs.readFileSync(__dirname+'/eligible-cases-core.js','utf8');
 const adapter = fs.readFileSync(__dirname+'/eligible-cases-adapter.gs','utf8');
-const caseHeaders = JSON.parse(fs.readFileSync(__dirname+'/../config/live-schema.snapshot.json')).tables.Cases.headers;
+const caseHeaders = JSON.parse(fs.readFileSync(__dirname+'/../config/live-schema.snapshot.json')).tables.Cases.headers.filter(h=>!['ResearchStatus','ResearchNotes'].includes(h));
 const summary = 'FLORISSANT MUNICIPAL - (314) 555-0100\n- 250000001: Synthetic charge\n- 250000002: Synthetic charge';
 const notes = ['250000001','250000002'].map(n=>`${n} – SYNTHETIC FIXTURE
 Location: Florissant Municipal
@@ -20,7 +21,7 @@ function fixture({history=true,empty=false,missingHeader=false}={}) {
   let held=false, uuid=0, calls=0, failHistory=false, sourceDenied=false;
   const sheet = rows=>({
     getLastColumn:()=>rows[0].length,getLastRow:()=>rows.length,
-    getRange:(r,c,h,w)=>({getDisplayValues:()=>rows.slice(r-1,r-1+h).map(row=>row.slice(c-1,c-1+w).map(String))}),
+    getRange:(r,c,h,w)=>({getDisplayValues:()=>rows.slice(r-1,r-1+h).map((row,i)=>{const values=row.slice(c-1,c-1+w).map(String);return r+i===1 && c===1 ? nativeHeaders(rows===clients?'Clients':'Cases',values) : values;})}),
     appendRow:row=>{assert(held);cases.push([...row]);}
   });
   const ctx = vm.createContext({
@@ -30,7 +31,7 @@ function fixture({history=true,empty=false,missingHeader=false}={}) {
     Utilities:{getUuid:()=>String(++uuid).padStart(16,'0')}
   });
   if(history) ctx.checkCaseHistory=id=>{assert(!held,'History must run after releasing the shared script lock');assert(id);calls++;if(failHistory)throw new Error('Synthetic history failure');return {sourceError:sourceDenied};};
-  vm.runInContext(core+'\n'+adapter,ctx);
+  vm.runInContext(fs.readFileSync(__dirname+'/column-name-map.gs','utf8')+'\n'+core+'\n'+adapter,ctx);
   return {ctx,clients,cases,get calls(){return calls;},get held(){return held;},set failHistory(v){failHistory=v;},set sourceDenied(v){sourceDenied=v;}};
 }
 const f=fixture();
@@ -46,7 +47,8 @@ assert.equal(row.CasePhase,'','New Cases have no phase');
 assert.equal(row.CaseStatus,'Ready to Refer','Retain the existing status default');
 assert.equal(row.BondAmount,0);
 assert.equal(row.ChargeText,"'=SYNTHETIC()");
-assert.match(row.ResearchNotes,/ATTORNEYNAME/);
+assert(result.created[0].warnings.some(w=>w.includes('ATTORNEYNAME')));
+assert(!Object.hasOwn(row,'ResearchNotes'));
 // Staff edits to existing Cases survive a repeated Create Cases request.
 f.cases[1][caseHeaders.indexOf('CaseStatus')]='Check Cases';
 f.cases[1][caseHeaders.indexOf('CasePhase')]='Research';

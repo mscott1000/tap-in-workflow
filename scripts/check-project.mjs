@@ -31,6 +31,15 @@ const core = (await read('integrations/eligible-cases-core.js')).replace(/^if \(
 const adapter = (await read('integrations/eligible-cases-adapter.gs')).trim();
 const combined = (await read('integrations/eligible-cases-install.gs')).trim();
 assert.equal(combined, core + '\n\n' + adapter, 'Combined generator must match its reviewed component sources');
+const renames = JSON.parse(await read('config/column-renames.json'));
+assert.equal(renames.state, 'prepared-not-applied');
+assert.deepEqual(renames.retiredCaseColumns, ['ResearchStatus', 'ResearchNotes']);
+for (const table of new Set(renames.appFields.map(field => field.table))) {
+  const names = renames.appFields.filter(field => field.table === table && field.state !== 'retire-app-definition').map(field => field.columnName.toLowerCase());
+  assert.equal(new Set(names).size, names.length, 'Duplicate approved app column name in ' + table);
+}
+assert.ok(installation.files.some(file => file.editorFile === 'column-name-map'));
+assert.doesNotMatch(adapter, /ResearchNotes|ResearchStatus/, 'Retired Case fields remain in the generator');
 for (const path of ['AGENTS.md', 'docs/CURRENT_PROJECT.md', 'docs/CHANGE_PROCESS.md', 'docs/USER_SETUP.md', 'docs/SCRIPT_INSTALLATION.md', 'docs/NEXT_STEPS.md', 'docs/CHANGE_HANDOFF_TEMPLATE.md'])
   assert.ok((await read(path)).trim(), path + ' missing');
 console.log('PASS: exact headers, source syntax, copy destinations, no credential-shaped literals, synchronized generator, required context.');

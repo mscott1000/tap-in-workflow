@@ -1,5 +1,19 @@
 # Current Tap In project
 
+## Current naming deployment — source ready, first installation step pending
+
+The user approved the readable-name migration from the December 28 app documentation, including Voicemail Text and the case summary/list naming exception. The user chose to retire absent Cases.ResearchStatus and Cases.ResearchNotes and revise generator notes handling. Local candidate source and curated field maps are prepared; they are not installed or applied. See [NAMING_DEPLOYMENT.md](NAMING_DEPLOYMENT.md).
+
+The user is unsure whether saved scripts contain newer manual edits and explicitly requested comparison first. Drive metadata reaches AppSheet Intake, modified 2026-12-21T22:30:46.974Z; current source fetch returns HTTP 403. The supplied current appsheet-intake-forms copy matches GitHub main blob d327b145d739d8dc54a5986afbe3cc97b81e5dc3 except CRLF line endings and one fewer trailing blank line. Its naming candidate changes only two working-table header reads.
+
+The supplied history-match-adapter has custom messages and GMT working-row reads. Custom wording is retained in the prepared replacement. After the timezone explanation/recommendation, the user proceeded; source follows the working Sheet timezone. Connected metadata verifies working Etc/GMT and historical America/Mexico_City. Both working alternatives agree today; historical reads retain their own Sheet timezone. No timezone settings were edited.
+
+The supplied voice-communications copy exactly matches the user-confirmed PR #30 baseline at 10258ea42e994ca5d63f1073a7c1703aa55a74f7 after CRLF normalization. There are no custom code differences. GitHub main blob c614a0459fa5f39b4882f3b9f4e4cf48b23ea45e adds the previously approved transcript storage and per-match source links; both are absent from the supplied current copy. Its original incremental state-machine and timer code are retained by maintained main and the naming candidate.
+
+The fourth supplied copy, eligible-cases-install, matches GitHub main blob 08c3080487928dbb079186f2b514d4f8d74fc8a0 after CRLF normalization. All four comparisons/reconciliation are complete; see [the comparison report](naming/source-comparison.md). The user confirms its existing project is AppSheet Intake; no move/addition/duplicate is needed. These are user-supplied source comparisons and project confirmation, not authenticated editor inspections or live executions. Next user step: add and save only the new column-name-map helper before the four existing-file replacements. See [NAMING_DEPLOYMENT.md](NAMING_DEPLOYMENT.md). No live headers, records, AppSheet settings, scripts, timers or mailbox state have been changed for this naming task.
+
+Validation after retaining supplied history messages passed all nine synthetic suites and source/configuration checks, including existing pipelines under readable and mixed headers; git diff --check passed. The prepared source retains Sheet-timezone reads. These checks establish repository compatibility, not live installation or success. Sheet/AppSheet rename stages remain unapplied.
+
 Updated: 2026-10-30, America/Chicago. Read [USER_SCOPE.md](USER_SCOPE.md) before status reports or edits and [INSTRUCTION_CLARITY.md](INSTRUCTION_CLARITY.md) before navigation/install instructions. They record explicit user requirements and supersede conflicting historical checklists.
 
 ## Verified repository state
@@ -53,7 +67,7 @@ The standalone and combined repository versions highlight duplicate phone cells 
 
 The user explicitly authorized a durable importer ledger after observing deleted Clients reappear. Maintained intake source now checks IntakeImportLedger independently of Clients. Completed imports stay suppressed after deletion. Pending identity-stage failures can retry; an existing Client after an interrupted append is reconciled; an ambiguous missing Client after an attempted write is held as ReviewRequired instead of recreated.
 
-Connected tools created IntakeImportLedger (sheetId 29003001), wrote the four approved headers, and registered 49 distinct currently present gmail_-keyed Clients as Imported. Exact A1:D50 readback matched. These are bookkeeping writes in the working Sheet; no existing Client, identity, Case, or Communication values were edited. The actual keys remain only in the working Sheet, not in GitHub. The source has not been installed or executed live. Existing Gmail query, parser/mapping, history-hook boundary and schedule are retained. Current installed-source equality remains unverified. See [INTAKE_IMPORT_LEDGER.md](INTAKE_IMPORT_LEDGER.md) for installation, failure handling and scoped verification.
+Connected tools created IntakeImportLedger (sheetId 29003001), wrote the four approved headers, and registered 49 distinct currently present gmail_-keyed Clients as Imported. Exact A1:D50 readback matched. These are bookkeeping writes in the working Sheet; no existing Client, identity, Case, or Communication values were edited. The actual keys remain only in the working Sheet, not in GitHub. The newly supplied current appsheet-intake-forms copy includes this ledger implementation and matches maintained GitHub code except whitespace. This establishes source equality for the user-supplied copy, not live deletion-test success. Codex has not installed or executed it live. Existing Gmail query, parser/mapping, history-hook boundary and schedule are retained. See [INTAKE_IMPORT_LEDGER.md](INTAKE_IMPORT_LEDGER.md) for failure handling and scoped verification.
 
 Validation for this preparation: all eight synthetic suites and source/configuration checks passed through npm run setup; git diff --check passed.
 

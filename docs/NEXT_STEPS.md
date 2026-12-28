@@ -2,6 +2,10 @@
 
 Read [USER_SCOPE.md](USER_SCOPE.md) first. Navigation/install instructions must follow [INSTRUCTION_CLARITY.md](INSTRUCTION_CLARITY.md).
 
+## Immediate user step: add column-name-map
+
+All four current copies are compared/reconciled. AppSheet Intake is user-confirmed, custom messages are retained, and source follows the recommended Sheet timezone after the user proceeded. First, the user adds only the new column-name-map helper from the task's exact source commit and saves it in AppSheet Intake. The full browser steps are in [NAMING_DEPLOYMENT.md](NAMING_DEPLOYMENT.md). After that is reported done, issue each existing-file replacement from the same commit; check Voice's prepared destination headers before its save. Preserve all triggers/progress. AppSheet dependent-reference preparation and coordinated Sheet/header renames follow separately. No live naming source or settings are installed by Codex; no naming headers are changed. Do not repeat source/project questions already resolved.
+
 Required synthetic checks and automatic merging are verified. PRs #27 and #28 put the recovered project context, exact uploads, and generator-only fixes on main. The environment already exists. These are completed tasks, not setup steps to repeat.
 
 ## Four-task recovery — complete
@@ -28,7 +32,7 @@ Verify which source implements the phone checker in the existing Apps Script pro
 
 ## Intake deletion protection
 
-The user authorized this specific intake repair. The ledger tab and 49-key baseline are prepared and read back; do not recreate or clear them. Reconcile the current saved appsheet-intake-forms source before installing only the approved complete importer file in AppSheet Intake. Preserve its current trigger. Then agree a fictional new-submission/deletion/repeat scope; no live run or record deletion was performed by Codex. Follow [INTAKE_IMPORT_LEDGER.md](INTAKE_IMPORT_LEDGER.md). Installation and live behavior remain pending.
+The user authorized this specific intake repair. The ledger tab and 49-key baseline are prepared and read back; do not recreate or clear them. The current user-supplied appsheet-intake-forms copy contains the ledger repair and matches maintained code except whitespace; do not reinstall the same repair. This is not a live behavior test. Preserve the current trigger. Any fictional new-submission/deletion/repeat scope must be agreed separately; Codex has not run live functions or deleted records. Follow [INTAKE_IMPORT_LEDGER.md](INTAKE_IMPORT_LEDGER.md). Naming-source changes still await the other file comparisons.
 
 ## Current task: Voice transcript extension
 

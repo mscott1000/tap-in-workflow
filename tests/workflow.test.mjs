@@ -7,9 +7,10 @@ const read = path => readFile(resolve(root, path), 'utf8');
 const installation = JSON.parse(await read('config/script-installation.json'));
 assert.equal(installation.mode, 'user-copy-paste');
 assert.equal(installation.automatedPublishing, false);
-assert.equal(installation.files.length, 5);
-assert.equal(new Set(installation.files.map(f => f.project + ':' + f.editorFile)).size, 5);
+assert.equal(installation.files.length, 6);
+assert.equal(new Set(installation.files.map(f => f.project + ':' + f.editorFile)).size, 6);
 const expected = [
+  ['column-name-map.gs', 'column-name-map'],
   ['gmail-phase-two-importer.gs', 'appsheet-intake-forms'],
   ['identity-review-core.js', 'history-match-core'],
   ['identity-review-adapter.gs', 'history-match-adapter'],
@@ -24,6 +25,7 @@ for (const [source, target] of expected) {
   await access(resolve(root, file.source));
 }
 assert.equal(installation.files.find(f => f.editorFile === 'eligible-cases-install').state, 'tested-ready-user-installation');
+assert.equal(installation.files.find(f => f.editorFile === 'column-name-map').state, 'tested-ready-user-installation');
 for (const path of ['.github/workflows/apps-script-release.yml', 'scripts/apps-script-release.mjs', 'config/deployment-targets.json'])
   await assert.rejects(access(resolve(root, path)), { code: 'ENOENT' });
 const pkg = JSON.parse(await read('package.json'));
@@ -38,4 +40,4 @@ assert.doesNotMatch(setup, /fetch\(|https?:\/\/|process\.env|writeFile|execSync/
 const rules = await read('AGENTS.md');
 assert.match(rules, /complete all relevant edits supported by the connected Google Drive\/Sheets tools/);
 assert.match(rules, /user copies approved files into Apps Script/);
-console.log('PASS: five exact copy targets, candidate safeguards, credential-free setup/CI, no automated publisher, direct-Sheet working rules.');
+console.log('PASS: six exact copy targets, candidate safeguards, credential-free setup/CI, no automated publisher, direct-Sheet working rules.');

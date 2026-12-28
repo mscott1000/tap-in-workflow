@@ -1,0 +1,253 @@
+Table,Current column,Approved column name,Approved display name,Storage,Action
+ClientIdentities,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+ClientIdentities,ClientID,ClientID,ClientID,Physical,Keep
+ClientIdentities,FirstName,First Name,First Name,Physical,Rename
+ClientIdentities,LastName,Last Name,Last Name,Physical,Rename
+ClientIdentities,MiddleName,Middle,Middle,Physical,Rename
+ClientIdentities,DOB,DOB,DOB,Physical,Keep
+ClientIdentities,Phone,Phone #,Phone #,Physical,Rename
+ClientIdentities,Email,Email,Email,Physical,Keep
+ClientIdentities,Address,Address,Address,Physical,Keep
+ClientIdentities,ClientStage,ClientStage,ClientStage,Physical,Keep
+ClientIdentities,ClientStatus,Status,Status,Physical,Rename
+ClientIdentities,CurrentClientRowID,CurrentClientRowID,CurrentClientRowID,Physical,Keep
+ClientIdentities,TICWeek,TIC Week,TIC Week,Physical,Rename
+ClientIdentities,FirstContactDate,Initial Contact,Initial Contact,Physical,Rename
+ClientIdentities,PrimaryService,Primary Service,Primary Service,Physical,Rename
+ClientIdentities,TICStaff,TIC Staff,TIC Staff,Physical,Rename
+ClientIdentities,PriorTICClient,Prior Client?,Prior Client?,Physical,Rename
+ClientIdentities,PriorTICClientReason,Prior TIC Client Reason,Prior TIC Client Reason,Physical,Rename
+ClientIdentities,Log,Log,Log,Physical,Keep
+ClientIdentities,EligibleNotes,Eligible - Notes,Eligible - Notes,Physical,Rename
+ClientIdentities,IneligibleNotes,Ineligible - Notes,Ineligible - Notes,Physical,Rename
+ClientIdentities,DateFormSubmitted,Date Form Submitted,Date Form Submitted,Physical,Rename
+ClientIdentities,Race,Race,Race,Physical,Keep
+ClientIdentities,Gender,Gender,Gender,Physical,Keep
+ClientIdentities,Location,Location,Location,Physical,Keep
+ClientIdentities,ReferralSource,Referral Source,Referral Source,Physical,Rename
+ClientIdentities,ReferToTBP,Refer to TBP?,Refer to TBP?,Physical,Rename
+ClientIdentities,ReferToHolland,Refer to Holland?,Refer to Holland?,Physical,Rename
+ClientIdentities,ConsentToRequest,ConsentToRequest,ConsentToRequest,Physical,Keep
+ClientIdentities,AddressConfirmed,AddressConfirmed,AddressConfirmed,Physical,Keep
+ClientIdentities,EligibleCases,Eligible Cases,Eligible Cases,Physical,Rename
+ClientIdentities,IneligibleCases,Ineligible Cases,Ineligible Cases,Physical,Rename
+ClientIdentities,City,City,City,Physical,Keep
+ClientIdentities,State,State,State,Physical,Keep
+ClientIdentities,ZipCode,Zip Code,Zip Code,Physical,Rename
+ClientIdentities,CourtDateObtained,Court Date Obtained,Court Date Obtained,Physical,Rename
+ClientIdentities,PrimaryContactMethod,Primary Contact Method,Primary Contact Method,Physical,Rename
+ClientIdentities,ContactHistory,Contact History,Contact History,Physical,Rename
+ClientIdentities,OnlineForm,Online Form?,Online Form?,Physical,Rename
+ClientIdentities,PhoneNumber,Phone Number,Phone Number,Physical,Rename
+ClientIdentities,MailingAddress,Mailing Address,Mailing Address,Physical,Rename
+ClientIdentities,EmailAddress,Email Address,Email Address,Physical,Rename
+ClientIdentities,Notes,Notes,Notes,Physical,Keep
+ClientIdentities,ContactLog,Legacy Contact Log,Legacy Contact Log,Physical,Rename
+ClientIdentities,_ComputedName,Name,Name,Virtual,Rename
+ClientIdentities,WorkflowStage,Current Phase,Current Phase,Virtual,Rename
+ClientIdentities,Related Cases,Related Cases,Related Cases,Virtual,Keep
+ClientIdentities,Related Interactions,Related Interactions,Related Interactions,Virtual,Keep
+ClientIdentities,Related Clients,Related Clients,Related Clients,Virtual,Keep
+Cases,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+Cases,CaseID,CaseID,CaseID,Physical,Keep
+Cases,ClientID,Client Identity,Client Identity,Physical,Rename
+Cases,ClientRowID,ClientRowID,ClientRowID,Physical,Keep
+Cases,Jurisdiction,Jurisdiction,Jurisdiction,Physical,Keep
+Cases,CaseNumber,Case #,Case #,Physical,Rename
+Cases,CaseKey,CaseKey,CaseKey,Physical,Keep
+Cases,AttorneyStatus,Attorney Status,Attorney Status,Physical,Rename
+Cases,ResearchStatus,,,Physical,retire-app-definition
+Cases,Eligible,Eligible,Eligible,Physical,Keep
+Cases,ResearchNotes,,,Physical,retire-app-definition
+Cases,CasePhase,Phase,Phase,Physical,Rename
+Cases,CaseStatus,Status,Status,Physical,Rename
+Cases,ReasonMissingCourtCategory,ReasonMissingCourtCategory,ReasonMissingCourtCategory,Physical,Keep
+Cases,ReasonMissingCourtText,ReasonMissingCourtText,ReasonMissingCourtText,Physical,Keep
+Cases,NumberOfCounts,# of Counts,# of Counts,Physical,Rename
+Cases,ChargeType,Charge Type,Charge Type,Physical,Rename
+Cases,ChargeClass,Charge Class,Charge Class,Physical,Rename
+Cases,ChargeText,Charge Text,Charge Text,Physical,Rename
+Cases,ChargeCategory,Charge Category,Charge Category,Physical,Rename
+Cases,BondAmount,Bond Amount,Bond Amount,Physical,Rename
+Cases,AttorneyName,Attorney Name,Attorney Name,Physical,Rename
+Cases,Division,Division,Division,Physical,Keep
+Cases,WarrantIssueDate,Warrant Issue Date,Warrant Issue Date,Physical,Rename
+Cases,PriorTICRecall,Prior TIC Recall?,Prior TIC Recall?,Physical,Rename
+Cases,PAOnCall,PA On Call,PA On Call,Physical,Rename
+Cases,PAConsent,PA Consent,PA Consent,Physical,Rename
+Cases,WarrantRecalled,Warrant Recalled?,Warrant Recalled?,Physical,Rename
+Cases,NextCourtDate,Next Court Date,Next Court Date,Physical,Rename
+Cases,CaseLink,Case Link,Case Link,Physical,Rename
+Cases,RequestSentDate,Request Sent Date,Request Sent Date,Physical,Rename
+Cases,ClientNotifiedDate,Client Notified Date,Client Notified Date,Physical,Rename
+Cases,NotificationMethod,Notification Method,Notification Method,Physical,Rename
+Cases,NotificationNotes,NotificationNotes,NotificationNotes,Physical,Keep
+Cases,ContactLog,Legacy Contact Log,Legacy Contact Log,Physical,Rename
+Cases,CurrentTask,Current task,Current task,Physical,Rename
+Cases,IncludeInClerkPDF,IncludeInClerkPDF,IncludeInClerkPDF,Physical,Keep
+Cases,ClientTICWeek,TIC Week,TIC Week,Virtual,Rename
+Cases,ClientName,Name,Name,Virtual,Rename
+Cases,ClientDOB,Identity DOB,Identity DOB,Virtual,Rename
+Cases,ClientPhone,Phone #,Phone #,Virtual,Rename
+Cases,ClientAddress,Identity Address,Identity Address,Virtual,Rename
+Cases,ClientEmail,Email,Email,Virtual,Rename
+Cases,ClientService,Primary Service,Primary Service,Virtual,Rename
+Cases,ClientStaff,TIC Staff,TIC Staff,Virtual,Rename
+Cases,ClientHolland,Refer to Holland?,Refer to Holland?,Virtual,Rename
+Cases,ClientLog,Log,Log,Virtual,Rename
+Cases,Related ExportSelections,Related ExportSelections,Related ExportSelections,Virtual,Keep
+Cases,ContactHistoryEntries,Contact Log,Contact Log,Virtual,Rename
+Cases,RepeatCaseAlert,Case number review,Case number review,Virtual,Rename
+Cases,Related CaseMatchCandidates,Related CaseMatchCandidates,Related CaseMatchCandidates,Virtual,Keep
+Cases,Related PhaseBoardRows,Related PhaseBoardRows,Related PhaseBoardRows,Virtual,Keep
+Cases,HistoryCheckInput,HistoryCheckInput,HistoryCheckInput,Virtual,Keep
+Cases,RepeatCaseCheck,Repeat Case Check,Repeat Case Check,Virtual,Rename
+Cases,RepeatCaseMatches,Repeat Case Matches,Repeat Case Matches,Virtual,Rename
+Cases,Client,Client,Client,Virtual,Keep
+Cases,DOB,DOB,DOB,Virtual,Keep
+Cases,Address,Address,Address,Virtual,Keep
+Interactions,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+Interactions,InteractionID,InteractionID,InteractionID,Physical,Keep
+Interactions,ClientID,ClientID,ClientID,Physical,Keep
+Interactions,ClientRowID,ClientRowID,ClientRowID,Physical,Keep
+Interactions,ContactDate,ContactDate,ContactDate,Physical,Keep
+Interactions,ContactMethod,Method,Method,Physical,Rename
+Interactions,StaffEmail,StaffEmail,StaffEmail,Physical,Keep
+Interactions,Notes,Notes,Notes,Physical,Keep
+Interactions,NextSteps,NextSteps,NextSteps,Physical,Keep
+Interactions,StaffName,Staff member,Staff member,Physical,Rename
+Interactions,CommunicationID,CommunicationID,CommunicationID,Physical,Keep
+HistoricalCaseIndex,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+HistoricalCaseIndex,HistoricalID,HistoricalID,HistoricalID,Physical,Keep
+HistoricalCaseIndex,CaseKey,CaseKey,CaseKey,Physical,Keep
+HistoricalCaseIndex,CaseNumber,CaseNumber,CaseNumber,Physical,Keep
+HistoricalCaseIndex,Court,Court,Court,Physical,Keep
+HistoricalCaseIndex,SourceTab,SourceTab,SourceTab,Physical,Keep
+HistoricalCaseIndex,SourceRecord,SourceRecord,SourceRecord,Physical,Keep
+HistoricalCaseIndex,SubmissionHistoryStatus,SubmissionHistoryStatus,SubmissionHistoryStatus,Physical,Keep
+ExportSelections,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+ExportSelections,SelectionID,SelectionID,SelectionID,Physical,Keep
+ExportSelections,StaffEmail,StaffEmail,StaffEmail,Physical,Keep
+ExportSelections,CaseID,CaseID,CaseID,Physical,Keep
+ExportSelections,SelectedAt,SelectedAt,SelectedAt,Physical,Keep
+ExportSelections,ExportBatchID,ExportBatchID,ExportBatchID,Physical,Keep
+CaseMatchCandidates,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+CaseMatchCandidates,CandidateID,CandidateID,CandidateID,Physical,Keep
+CaseMatchCandidates,CaseID,CaseID,CaseID,Physical,Keep
+CaseMatchCandidates,SourceTab,SourceTab,SourceTab,Physical,Keep
+CaseMatchCandidates,SourceRow,SourceRow,SourceRow,Physical,Keep
+CaseMatchCandidates,MatchReason,MatchReason,MatchReason,Physical,Keep
+CaseMatchCandidates,SubmissionStatus,SubmissionStatus,SubmissionStatus,Physical,Keep
+CaseMatchCandidates,Decision,Decision,Decision,Physical,Keep
+CaseMatchCandidates,ReviewedBy,ReviewedBy,ReviewedBy,Physical,Keep
+CaseMatchCandidates,ReviewedAt,ReviewedAt,ReviewedAt,Physical,Keep
+CaseMatchCandidates,SourceFingerprint,SourceFingerprint,SourceFingerprint,Physical,Keep
+CaseMatchCandidates,SourceLink,Open Matched Record,Open Matched Record,Virtual,Rename
+CaseMatchCandidates,MatchLabel,Match,Match,Virtual,Rename
+IdentityCandidates,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+IdentityCandidates,CandidateID,CandidateID,CandidateID,Physical,Keep
+IdentityCandidates,ClientRowID,Client,Client,Physical,Rename
+IdentityCandidates,SourceTab,Source,Source,Physical,Rename
+IdentityCandidates,SourceRow,SourceRow,SourceRow,Physical,Keep
+IdentityCandidates,MatchReasons,Match Info,Match Info,Physical,Rename
+IdentityCandidates,CandidateClientID,CandidateClientID,CandidateClientID,Physical,Keep
+IdentityCandidates,Decision,Decision,Decision,Physical,Keep
+IdentityCandidates,ReviewedBy,ReviewedBy,ReviewedBy,Physical,Keep
+IdentityCandidates,ReviewedAt,ReviewedAt,ReviewedAt,Physical,Keep
+IdentityCandidates,SourceFingerprint,SourceFingerprint,SourceFingerprint,Physical,Keep
+IdentityCandidates,SourceLink,Open Historical Record,Open Historical Record,Virtual,Rename
+IdentityCandidates,MatchLabel,Match,Match,Virtual,Rename
+Clients,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+Clients,ClientID,ClientID,ClientID,Physical,Keep
+Clients,ClientRowID,ClientRowID,ClientRowID,Physical,Keep
+Clients,FirstName,First Name,First Name,Physical,Rename
+Clients,LastName,Last Name,Last Name,Physical,Rename
+Clients,MiddleName,Middle,Middle,Physical,Rename
+Clients,DOB,DOB,DOB,Physical,Keep
+Clients,Phone,Phone,Phone,Physical,Keep
+Clients,Email,Email,Email,Physical,Keep
+Clients,Address,Address,Address,Physical,Keep
+Clients,ClientPhase,ClientPhase,ClientPhase,Physical,Keep
+Clients,ClientStatus,Status,Status,Physical,Rename
+Clients,CurrentClientRowID,CurrentClientRowID,CurrentClientRowID,Physical,Keep
+Clients,TICWeek,TIC Week,TIC Week,Physical,Rename
+Clients,FirstContactDate,First Contact Date,First Contact Date,Physical,Rename
+Clients,PrimaryService,PrimaryService,PrimaryService,Physical,Keep
+Clients,TICStaff,TIC Staff,TIC Staff,Physical,Rename
+Clients,ReasonMissingCourtCategory,Reason for FTA,Reason for FTA,Physical,Rename
+Clients,ReasonMissingCourtText,Reason,Reason,Physical,Rename
+Clients,PriorTICClient,Previous Client Check,Previous Client Check,Physical,Rename
+Clients,PriorTICClientReason,Previous Client Info,Previous Client Info,Physical,Rename
+Clients,Staff Notes,Staff Notes,Staff Notes,Physical,Keep
+Clients,EligibleNotes,Eligible Notes,Eligible Notes,Physical,Rename
+Clients,IneligibleNotes,Ineligible Notes,Ineligible Notes,Physical,Rename
+Clients,DateFormSubmitted,DateFormSubmitted,DateFormSubmitted,Physical,Keep
+Clients,Race,Race,Race,Physical,Keep
+Clients,Gender,Gender,Gender,Physical,Keep
+Clients,Location,Location,Location,Physical,Keep
+Clients,ReferralSource,ReferralSource,ReferralSource,Physical,Keep
+Clients,ReferToHolland,Refer to Holland?,Refer to Holland?,Physical,Rename
+Clients,ConsentToRequest,ConsentToRequest,ConsentToRequest,Physical,Keep
+Clients,EligibleCases,Eligible Cases,Eligible Cases,Physical,Rename
+Clients,IneligibleCases,Ineligible Cases,Ineligible Cases,Physical,Rename
+Clients,CourtDateObtained,CourtDateObtained,CourtDateObtained,Physical,Keep
+Clients,PrimaryContactMethod,Primary Contact Method,Primary Contact Method,Physical,Rename
+Clients,OnlineForm,Did intake form?,Did intake form?,Physical,Rename
+Clients,Notes,Notes from Intake,Notes from Intake,Physical,Rename
+Clients,ContactLog,Legacy Contact Log,Legacy Contact Log,Physical,Rename
+Clients,CaseGenerationRequestedAt,CaseGenerationRequestedAt,CaseGenerationRequestedAt,Physical,Keep
+Clients,Court Contact,Court Contact,Court Contact,Physical,Keep
+Clients,_ComputedName,Client,Client,Virtual,Rename
+Clients,Related Cases,Cases for this TIC Week,Cases for this TIC Week,Virtual,Rename
+Clients,PRIOR CASES,Prior Cases,Prior Cases,Virtual,Rename
+Clients,Related Interactions,Contact History,Contact History,Virtual,Rename
+Clients,Related IdentityCandidates,Possible Prior Client,Possible Prior Client,Virtual,Rename
+Clients,Related PhaseBoardRows,Related PhaseBoardRows,Related PhaseBoardRows,Virtual,Keep
+Clients,HistoryCheckInput,HistoryCheckInput,HistoryCheckInput,Virtual,Keep
+Clients,PreviousClientMatches,Previous Client Matches,Previous Client Matches,Virtual,Rename
+Clients,CaseNumbersDisplay,Summary of Cases for this TIC Week,Cases for this TIC Week,Virtual,Rename
+StatusPhaseMap,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+StatusPhaseMap,CASESTATUS,CASESTATUS,CASESTATUS,Physical,Keep
+StatusPhaseMap,DISPLAYPHASE,DISPLAYPHASE,DISPLAYPHASE,Physical,Keep
+PhaseBoardRows,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+PhaseBoardRows,BOARDROWID,BOARDROWID,BOARDROWID,Physical,Keep
+PhaseBoardRows,DISPLAYPHASE,DISPLAYPHASE,DISPLAYPHASE,Physical,Keep
+PhaseBoardRows,ROWTYPE,ROWTYPE,ROWTYPE,Physical,Keep
+PhaseBoardRows,CLIENTROWID,CLIENTROWID,CLIENTROWID,Physical,Keep
+PhaseBoardRows,CASEID,CASEID,CASEID,Physical,Keep
+PhaseBoardRows,SORTORDER,SORTORDER,SORTORDER,Physical,Keep
+PhaseBoardRows,CLIENTSORT,CLIENTSORT,CLIENTSORT,Virtual,Keep
+PhaseBoardRows,ROWLABEL,ROWLABEL,ROWLABEL,Virtual,Keep
+PhaseBoardRows,ROWSTATUS,ROWSTATUS,ROWSTATUS,Virtual,Keep
+PhaseBoardRows,CASESORT,CASESORT,CASESORT,Virtual,Keep
+Communications,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+Communications,CommunicationID,CommunicationID,CommunicationID,Physical,Keep
+Communications,ContactType,Contact Type,Contact Type,Physical,Rename
+Communications,Phone,Phone,Phone,Physical,Keep
+Communications,Date,Date,Date,Physical,Keep
+Communications,Time,Time,Time,Physical,Keep
+Communications,StaffNotes,Staff Notes,Staff Notes,Physical,Rename
+Communications,ContactLog,ContactLog,ContactLog,Physical,Keep
+Communications,Status,Status,Status,Physical,Keep
+Communications,FirstName,First Name,First Name,Physical,Rename
+Communications,MiddleName,Middle,Middle,Physical,Rename
+Communications,LastName,Last Name,Last Name,Physical,Rename
+Communications,ClientRowID,ClientRowID,ClientRowID,Physical,Keep
+Communications,SourceMessageID,SourceMessageID,SourceMessageID,Physical,Keep
+Communications,SourceTimestamp,SourceTimestamp,SourceTimestamp,Physical,Keep
+Communications,MatchDetails,MatchDetails,MatchDetails,Physical,Keep
+Communications,Voicemail Text,Voicemail Text,Voicemail Text,Physical,Keep
+Communications,_ComputedName,Client,Client,Virtual,Rename
+Communications,Related Interactions,Related Interactions,Related Interactions,Virtual,Keep
+Communications,CommunicationContacts,Contact Log,Contact Log,Virtual,Rename
+Communications,StaffNotesPreview,Staff Notes Preview,Staff Notes Preview,Virtual,Rename
+Communications,Related CommunicationMatches,Related CommunicationMatches,Related CommunicationMatches,Virtual,Keep
+CommunicationMatches,_RowNumber,_RowNumber,_RowNumber,Physical,Keep
+CommunicationMatches,MatchID,MatchID,MatchID,Physical,Keep
+CommunicationMatches,CommunicationID,CommunicationID,CommunicationID,Physical,Keep
+CommunicationMatches,MatchLabel,MatchLabel,MatchLabel,Physical,Keep
+CommunicationMatches,SourceTab,SourceTab,SourceTab,Physical,Keep
+CommunicationMatches,SourceRow,SourceRow,SourceRow,Physical,Keep
+CommunicationMatches,MatchReasons,MatchReasons,MatchReasons,Physical,Keep
+CommunicationMatches,MatchedName,MatchedName,MatchedName,Physical,Keep
+CommunicationMatches,SourceLink,SourceLink,SourceLink,Physical,Keep

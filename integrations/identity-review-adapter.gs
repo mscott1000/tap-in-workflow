@@ -55,10 +55,10 @@ function ticRunChecks_(options) {
     var identitySheet = target.getSheetByName(TIC_REVIEW.identities);
     var caseMatchSheet = target.getSheetByName(TIC_REVIEW.caseMatches);
     if (!clientSheet || !caseSheet || !identitySheet || !caseMatchSheet) {
-      throw new Error('A configured AppSheet history-check tab is missing.');
+      throw new Error('Missing history tab');
     }
-    var clients = ticRows_(clientSheet, target.getSpreadsheetTimeZone());
-    var cases = ticRows_(caseSheet, target.getSpreadsheetTimeZone());
+    var clients = ticRows_(clientSheet, target.getSpreadsheetTimeZone(), TIC_REVIEW.clients);
+    var cases = ticRows_(caseSheet, target.getSpreadsheetTimeZone(), TIC_REVIEW.cases);
     ticRequireHeaders_(clients.headers, ['ClientRowID','FirstName','LastName','DOB','Phone','PriorTICClient','PriorTICClientReason']);
     ticRequireHeaders_(cases.headers, ['CaseID','CaseNumber','Jurisdiction']);
     var peopleStore = ticCandidateStore_(identitySheet, 'ClientRowID');
@@ -93,11 +93,11 @@ function ticRunChecks_(options) {
         });
       });
       var status = sourceError || !valid ? 'Error' : TICIdentity.clientStatus(current);
-      var details = sourceError ? 'Historical source could not be read. Check permissions or source tabs.' :
-        !valid ? 'First name, last name and a valid full DOB are required for this check.' :
+      var details = sourceError ? 'Graveyard connection issue, check permissions' :
+        !valid ? 'First + Last + DOB required' :
         found.length ? found.map(function (m) {
           return m.sourceTab + ' row ' + m.sourceRow + ': ' + m.reasons.join('; ');
-        }).join('\n') : 'No matching name/DOB or phone found in the configured historical sources.';
+        }).join('\n') : 'None found';
       ticSummary_(peopleStore, String(client.ClientRowID), signature, status, details);
       // Re-read only identifying inputs immediately before writing our two result
       // cells. Never overwrite staff names, phones, DOBs, notes or case fields.
@@ -130,11 +130,11 @@ function ticRunChecks_(options) {
         });
       });
       var status = sourceError || !valid ? 'Error' : TICIdentity.caseStatus(current);
-      var details = sourceError ? 'Historical source could not be read. Check permissions or source tabs.' :
-        !valid ? 'Missing or unsupported case number. Check this case manually; no clean result was issued.' :
+      var details = sourceError ? 'Graveyard connection issue, check permissions' :
+        !valid ? 'Unexpected case number, check manually' :
         found.length ? found.map(function (m) {
           return m.sourceTab + ' row ' + m.sourceRow + ': ' + m.reason;
-        }).join('\n') : 'No matching complete case number in TIC Graveyard F or another AppSheet Case row.';
+        }).join('\n') : 'No match found';
       ticSummary_(caseStore, String(row.CaseID), signature, status, details);
       counts.cases++;
     });
@@ -152,11 +152,11 @@ function ticHistory_() {
   var source = SpreadsheetApp.openById(TIC_REVIEW.sourceId);
   var graveyard = source.getSheetByName(TIC_REVIEW.graveyard);
   var calls = source.getSheetByName(TIC_REVIEW.callLog);
-  if (!graveyard || !calls) throw new Error('Historical source tab missing.');
+  if (!graveyard || !calls) throw new Error('Link to TIC Graveyard failed');
   var heads = graveyard.getRange(1,1,1,8).getDisplayValues()[0];
   if (heads[1] !== 'First Name' || heads[2] !== 'Last Name' || heads[4] !== 'DOB' ||
       heads[5] !== 'Eligible Cases' || heads[7] !== 'Phone Number') {
-    throw new Error('TIC Graveyard column layout differs from the agreed mapping.');
+    throw new Error('TIC Graveyard columns have been edited');
   }
   var people = [], pastCases = [], timeZone = source.getSpreadsheetTimeZone();
   if (graveyard.getLastRow() > 1) {
@@ -194,9 +194,9 @@ function ticDate_(value, timeZone) {
     ? Utilities.formatDate(value, timeZone, 'yyyy-MM-dd') : TICIdentity.dob(value);
 }
 
-function ticRows_(sheet, timeZone) {
+function ticRows_(sheet, timeZone, table) {
   var width = sheet.getLastColumn();
-  var headers = sheet.getRange(1,1,1,width).getValues()[0].map(String);
+  var headers = TICColumnNames.headers(table, sheet.getRange(1,1,1,width).getValues()[0]);
   var data = sheet.getLastRow() > 1 ? sheet.getRange(2,1,sheet.getLastRow()-1,width).getValues() : [];
   return {headers:headers, rows:data.map(function (cells,i) {
     return ticObject_(headers,cells,i+2,timeZone);
@@ -228,11 +228,11 @@ function ticHash_(value) {
 }
 
 function ticRequireHeaders_(headers,required) {
-  required.forEach(function (h) { if (headers.indexOf(h) < 0) throw new Error('Missing history-check column: ' + h); });
+  required.forEach(function (h) { if (headers.indexOf(h) < 0) throw new Error('Missing Graveyard column ' + h); });
 }
 
 function ticCandidateStore_(sheet,parent) {
-  var rows = ticRows_(sheet,TIC_REVIEW.timeZone);
+  var rows = ticRows_(sheet,TIC_REVIEW.timeZone,parent === 'CaseID' ? TIC_REVIEW.caseMatches : TIC_REVIEW.identities);
   ticRequireHeaders_(rows.headers,['CandidateID',parent,'SourceTab','SourceRow','Decision','ReviewedBy','ReviewedAt','SourceFingerprint']);
   if (parent === 'CaseID') ticRequireHeaders_(rows.headers,['MatchReason','SubmissionStatus']);
   else ticRequireHeaders_(rows.headers,['MatchReasons','CandidateClientID']);

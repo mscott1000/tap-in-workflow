@@ -116,15 +116,15 @@ function createEligibleCasesForClient(clientRowId) {
     var clients = workbook.getSheetByName('Clients');
     var cases = workbook.getSheetByName('Cases');
     if (!clients || !cases) throw new Error('Clients or Cases tab missing');
-    var ch = clients.getRange(1, 1, 1, clients.getLastColumn()).getDisplayValues()[0];
-    var kh = cases.getRange(1, 1, 1, cases.getLastColumn()).getDisplayValues()[0];
+    var ch = TICColumnNames.headers('Clients', clients.getRange(1, 1, 1, clients.getLastColumn()).getDisplayValues()[0]);
+    var kh = TICColumnNames.headers('Cases', cases.getRange(1, 1, 1, cases.getLastColumn()).getDisplayValues()[0]);
     function index(headers, name) {
       var n = headers.indexOf(name);
       if (n < 0) throw new Error('Missing required column: ' + name);
       return n;
     }
     ['ClientRowID', 'ClientID', 'EligibleCases', 'EligibleNotes'].forEach(function (n) { index(ch, n); });
-    ['CaseID', 'ClientID', 'ClientRowID', 'Jurisdiction', 'CaseNumber', 'CaseStatus', 'ResearchNotes',
+    ['CaseID', 'ClientID', 'ClientRowID', 'Jurisdiction', 'CaseNumber', 'CaseStatus',
       'NumberOfCounts', 'AttorneyName', 'ChargeText', 'WarrantIssueDate', 'ChargeType', 'ChargeClass',
       'BondAmount', 'CaseLink'].forEach(function (n) { index(kh, n); });
     var rows = clients.getLastRow() > 1 ? clients.getRange(2, 1, clients.getLastRow() - 1, ch.length).getDisplayValues() : [];
@@ -157,8 +157,7 @@ function createEligibleCasesForClient(clientRowId) {
         BondAmount: item.BondAmount, CaseLink: item.CaseLink,
         // Case progress is independent of the parent Client's phase.
         // Retain the existing status default; do not assign a Case phase.
-        CaseStatus: 'Ready to Refer',
-        ResearchNotes: item.issues.length ? 'Review before submission:\n' + item.issues.join('\n') : ''
+        CaseStatus: 'Ready to Refer'
       };
       Object.keys(values).forEach(function (name) {
         var at = kh.indexOf(name);
@@ -166,6 +165,7 @@ function createEligibleCasesForClient(clientRowId) {
       });
       cases.appendRow(out);
       oldRows.push(out);
+      // Warnings remain in the task result; retired notes columns are not written.
       created.push({ CaseID: id, CaseNumber: item.CaseNumber, warnings: item.issues });
     });
     SpreadsheetApp.flush();

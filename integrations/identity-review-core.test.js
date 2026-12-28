@@ -1,3 +1,4 @@
+const nativeHeaders = require('./readable-test-headers.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -54,7 +55,7 @@ function sheet(name,rows,isSource=false) {
     getLastColumn:()=>Math.max(...rows.map(r=>r.length)),
     getLastRow:()=>rows.length,
     getRange:(r,c,h=1,w=1)=>{
-      const read=()=>Array.from({length:h},(_,i)=>Array.from({length:w},(_,j)=>rows[r-1+i]?.[c-1+j] ?? ''));
+      const read=()=>Array.from({length:h},(_,i)=>{const row=Array.from({length:w},(_,j)=>rows[r-1+i]?.[c-1+j] ?? '');return !isSource && r+i===1 && c===1 ? nativeHeaders(name,row) : row;});
       if(isSource) {
         if(name==='Completed Call Log') assert.ok(c===3&&w===17,'Call-log search must be C:S only');
         if(name==='TIC Graveyard') assert.ok(c===1&&w===8,'Graveyard reader must use A:H and compare only F cases');
@@ -101,6 +102,7 @@ const context=vm.createContext({
   }
 });
 vm.runInContext(fs.readFileSync(__dirname+'/identity-review-core.js','utf8'),context);
+vm.runInContext(fs.readFileSync(__dirname+'/column-name-map.gs','utf8'),context);
 vm.runInContext(fs.readFileSync(__dirname+'/identity-review-adapter.gs','utf8'),context);
 const asObject=(headers,row)=>Object.fromEntries(headers.map((h,i)=>[h,row[i]??'']));
 const records=(headers,rows)=>rows.slice(1).map(row=>asObject(headers,row));

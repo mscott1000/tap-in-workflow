@@ -1,3 +1,4 @@
+const nativeHeaders = require('./readable-test-headers.cjs');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
@@ -20,14 +21,14 @@ function fixture({columns=headers,matchColumns=matchHeaders}={}) {
   class Clock extends Date { static now(){return now;} }
   const sheet={getLastColumn:()=>sheetHeaders.length,getLastRow:()=>rows.length,
     getRange:(r,c,h,w)=>({
-      getValues:()=>rows.slice(r-1,r-1+h).map(a=>a.slice(c-1,c-1+w)),
-      getDisplayValues:()=>rows.slice(r-1,r-1+h).map(a=>a.slice(c-1,c-1+w).map(String)),
+      getValues:()=>rows.slice(r-1,r-1+h).map((a,i)=>r+i===1 && c===1 ? nativeHeaders('Communications',a.slice(c-1,c-1+w)) : a.slice(c-1,c-1+w)),
+      getDisplayValues:()=>rows.slice(r-1,r-1+h).map((a,i)=>{const values=a.slice(c-1,c-1+w).map(String);return r+i===1 && c===1 ? nativeHeaders('Communications',values) : values;}),
       setValues:values=>{if(writeFailure)throw new Error('Synthetic write failure');assert.equal(r,rows.length+1);assert.equal(c,1);rows.push(...values.map(a=>[...a]));writes.push('Communications');}
     })};
   const matchSheet=matchRows && {getLastColumn:()=>matchRows[0].length,getLastRow:()=>matchRows.length,
     getRange:(r,c,h,w)=>({
-      getValues:()=>matchRows.slice(r-1,r-1+h).map(a=>a.slice(c-1,c-1+w)),
-      getDisplayValues:()=>matchRows.slice(r-1,r-1+h).map(a=>a.slice(c-1,c-1+w).map(String)),
+      getValues:()=>matchRows.slice(r-1,r-1+h).map((a,i)=>r+i===1 && c===1 ? nativeHeaders('CommunicationMatches',a.slice(c-1,c-1+w)) : a.slice(c-1,c-1+w)),
+      getDisplayValues:()=>matchRows.slice(r-1,r-1+h).map((a,i)=>{const values=a.slice(c-1,c-1+w).map(String);return r+i===1 && c===1 ? nativeHeaders('CommunicationMatches',values) : values;}),
       setValues:values=>{if(matchWriteFailure)throw new Error('Synthetic match write failure');assert.equal(r,matchRows.length+1);assert.equal(c,1);matchRows.push(...values.map(a=>[...a]));writes.push('CommunicationMatches');}
     })};
   const properties={getProperty:k=>props.get(k)||null,setProperty:(k,v)=>{if(propertyFailure)throw new Error('Synthetic property failure');props.set(k,v);}};
@@ -53,7 +54,8 @@ function fixture({columns=headers,matchColumns=matchHeaders}={}) {
     Utilities:{DigestAlgorithm:{SHA_256:'sha256'},computeDigest:(_,s)=>[...crypto.createHash('sha256').update(s).digest()],
       formatDate:(at,tz,format)=>{assert.equal(tz,'America/Chicago');return format==='M/d/yy'?'10/30/26':'7:00';}}
   });
-  vm.runInContext(source,ctx);
+  vm.runInContext(fs.readFileSync(__dirname+'/column-name-map.gs','utf8'),ctx);
+    vm.runInContext(source,ctx);
   const nativePeople=ctx.ticVoicePeople_;
   let people=[{first:'Avery',last:'Morgan',phones:['3145550101'],source:'Clients',row:2,
     sourceLink:'https://docs.google.com/spreadsheets/d/synthetic-book/edit#gid=10&range=2:2'}];
@@ -296,7 +298,7 @@ for(const stage of ['matchWriteFailure','writeFailure','propertyFailure']) {
 // Resolve source URLs from the actual workbook/tab metadata; keep Completed Call Log's first data row.
 {
  const f=fixture();
- const heads=['FirstName','MiddleName','LastName','Phone'];
+ const heads=nativeHeaders('Clients',['FirstName','MiddleName','LastName','Phone']);
  const clients={getLastRow:()=>2,getSheetId:()=>42,getDataRange:()=>({getDisplayValues:()=>[heads,['Avery','','Morgan','3145550101']]})};
  const book={getId:()=> 'synthetic-book',getSheetByName:tab=>tab==='Clients'?clients:null};
  f.ctx.TICIdentity={phones:v=>[String(v).replace(/[^0-9]/g,'')]};

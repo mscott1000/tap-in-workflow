@@ -9,6 +9,7 @@ const tests = [
   'integrations/eligible-cases-core.test.js',
   'integrations/eligible-cases-adapter.test.cjs',
   'integrations/voice-communications.test.cjs',
+  'integrations/column-name-map.test.cjs',
   'tests/workflow.test.mjs',
   'tests/auto-merge.test.mjs'
 ];

@@ -1,3 +1,4 @@
+const nativeHeaders = require('./readable-test-headers.cjs');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
@@ -14,7 +15,7 @@ function fixture() {
   const sheet = (rows, name) => ({
     getLastColumn:()=>rows[0].length, getLastRow:()=>rows.length,
     getRange:(r,c,h,w)=>({
-      getValues:()=>rows.slice(r-1,r-1+h).map(row=>row.slice(c-1,c-1+w)),
+      getValues:()=>rows.slice(r-1,r-1+h).map((row,i)=>r+i===1 && c===1 ? nativeHeaders(name,row.slice(c-1,c-1+w)) : row.slice(c-1,c-1+w)),
       setValue:value=>{assert(held);if(fault)fault('set:'+name,{rows,r,c,value});rows[r-1][c-1]=value;}
     }),
     appendRow:row=>{assert(held);if(fault)fault('before:'+name);rows.push([...row]);if(fault)fault('after:'+name);}
@@ -35,6 +36,7 @@ function fixture() {
       GmailApp:{search:(query,start,max)=>{scans++;assert.equal(query,'subject:"Intake Form -" newer_than:3d');return messages.slice(start,start+max).map(id=>({getMessages:()=>[message(id)]}));}},
       runTICIntakeChecks:()=>{assert(!held);calls++;}
     });
+    vm.runInContext(fs.readFileSync(__dirname+'/column-name-map.gs','utf8'),ctx);
     vm.runInContext(source,ctx);
     try { ctx.runIngest(); } finally { assert(!held,'Every path releases the script lock'); }
   }

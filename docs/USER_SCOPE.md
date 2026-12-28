@@ -21,6 +21,8 @@ The user explicitly requested durable retention of [INSTRUCTION_CLARITY.md](INST
 
 ## Current authorized change — Client-attached Cases
 
+The readable-name migration now has separate approval and a current saved-source comparison prerequisite; see the final section below. Earlier installation directions do not waive that prerequisite.
+
 The user explicitly superseded the previous Case-phase model: all five phase views should present Client rows, and each Client detail should show all Cases attached to that CLIENTROWID for its TICWEEK regardless of Case Status. Case Status remains editable; Case Phase no longer determines placement. Keep the physical CASEPHASE column during transition; do not bulk clear existing records.
 
 The generator button is **Create Cases**, ideally near **Eligible Cases** in Client_Detail; **Add Case** remains manual entry. Generate every supported case and skip already-linked case numbers. Existing CASESTATUS default is retained pending a separate instruction.
@@ -38,3 +40,11 @@ The user explicitly reopened the working Voice call log and authorized retaining
 ## Authorized Communication source links — new imports only
 
 The user explicitly authorized adding the intake-style source-row links to the Phase 1 Communication matcher, then selected **Newly imported rows only** when asked about existing records. This authorizes the empty CommunicationMatches store, one linked match record per newly imported Communication/source row, tested Voice source and user-only AppSheet setup instructions. Preserve match text, independent Communications, matching rules and the original cursor/timer. No historical backfill, existing-record rewrite, identity merge, client attachment, live script run or trigger change is authorized. See [VOICE_SOURCE_LINKS.md](VOICE_SOURCE_LINKS.md).
+
+## Approved readable-name migration; compare saved copies first
+
+The user approved readable display names for corresponding physical/app column names and confirmed Voicemail Text. They deliberately retained Cases for this TIC Week as the display name of two distinct Client fields: Summary of Cases for this TIC Week (summary) and Cases for this TIC Week (related list). They chose to retire absent Case definitions ResearchStatus and ResearchNotes and revise generator notes handling. Installed-file edits are uncertain; the user explicitly instructed comparison of current copies first. Scoped candidate preparation is authorized; installed-source equality is not established and reconciliation before replacement remains required. No live naming edits have been applied. See [NAMING_DEPLOYMENT.md](NAMING_DEPLOYMENT.md).
+
+All four current copies are compared and AppSheet Intake is user-confirmed. Custom history messages are retained locally. Live metadata verifies working Etc/GMT, so fixed GMT and Sheet-timezone reads currently agree. Historical reads retain their own timezone. Do not request supplied files or the confirmed project again without evidence of changes. These comparisons/confirmation are not authenticated editor inspections or live runtime verification.
+
+The user then said "ok whats next" after the recommendation to follow the Sheet timezone. Continue with that recommendation as stated in commentary; no further generic proceed question is needed. Source preparation/reconciliation is complete. The first user step is adding the pure column-name-map helper, followed by the four existing-file replacements. No source has been installed live by Codex and no naming headers/settings have been changed. Sheet/AppSheet reference coordination remains a separate later stage.

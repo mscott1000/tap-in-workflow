@@ -5,43 +5,114 @@
   "note": "Source of truth for maintained code; not proof of current installed equality. Copy only changed files approved as ready by a task.",
   "files": [
     {
+      "source": "integrations/column-name-map.gs",
+      "project": "appsheet-intake",
+      "editorFile": "column-name-map",
+      "state": "tested-ready-user-installation",
+      "note": "Install this new pure helper first in AppSheet Intake. It accepts old/readable/mixed headers without service calls or writes. See docs/NAMING_DEPLOYMENT.md for the exact first step.",
+      "installationEvidence": "Prepared and synthetically tested only; no live source save or execution by Codex"
+    },
+    {
       "source": "integrations/gmail-phase-two-importer.gs",
       "project": "appsheet-intake",
       "editorFile": "appsheet-intake-forms",
-      "state": "reconcile-before-replacement",
-      "note": "Ledger-backed deletion protection prepared. IntakeImportLedger must exist before this file is saved. Compare current live source before replacement; preserve the schedule and all other files. See docs/INTAKE_IMPORT_LEDGER.md."
+      "state": "tested-ready-user-installation",
+      "note": "Current supplied source compared; no custom code conflict. Complete readable-header replacement ready after the new helper. Preserve the existing importer timer and ledger. See docs/NAMING_DEPLOYMENT.md.",
+      "savedSourceComparison": {
+        "state": "user-supplied-copy-matches-main-code",
+        "uploadId": "file_00000000b3a091f5bf06c3bf3f5a2370",
+        "uploadedRawSha256": "f7e5fa260923e3bab0f471572be71a20a2c998a2fbacf0093116c480e31238e4",
+        "mainBlobSha": "d327b145d739d8dc54a5986afbe3cc97b81e5dc3",
+        "differences": "CRLF line endings and one fewer trailing blank line only",
+        "authenticatedEditorInspected": false,
+        "runtimeVerified": false
+      },
+      "namingMigrationDependency": "column-name-map",
+      "namingMigrationState": "tested-ready-user-installation",
+      "namingMigrationNote": "Header-compatible naming update prepared; source save and AppSheet migration remain user-completed. Retire Cases.ResearchStatus/ResearchNotes; generator returns warnings without a notes write. Preserve all existing timers/progress. See docs/NAMING_DEPLOYMENT.md.",
+      "installationEvidence": "Prepared and synthetically tested only; no live source save or execution by Codex"
     },
     {
       "source": "integrations/identity-review-core.js",
       "project": "appsheet-intake",
       "editorFile": "history-match-core",
-      "state": "reconcile-before-replacement"
+      "state": "unchanged-do-not-replace",
+      "note": "Unchanged by the naming migration; leave the existing history-match-core file in place."
     },
     {
       "source": "integrations/identity-review-adapter.gs",
       "project": "appsheet-intake",
       "editorFile": "history-match-adapter",
-      "state": "reconcile-before-replacement"
+      "state": "tested-ready-user-installation",
+      "savedSourceComparison": {
+        "state": "user-supplied-copy-differs-from-main",
+        "uploadId": "file_0000000052dc91f5bc1ae4da8f26d2a2",
+        "uploadedRawSha256": "720cbf36357d8fe0af20f72f8e9fde5dd7a9d77a864d61041fb1c97bf7b44397",
+        "mainBlobSha": "bbc9556d5a8d35992719d1736d8f91fdf75888a4",
+        "differences": "Custom result/error messages and three GMT working-row date reads instead of target.getSpreadsheetTimeZone(); uploaded line endings are CRLF",
+        "messageResolution": "Current custom wording retained in the local naming candidate; no live save",
+        "timeZoneResolution": "Follow the spreadsheet timezone, as recommended before the user proceeded. Working Sheet is Etc/GMT, so this agrees with the supplied GMT reads today. No timezone settings changed.",
+        "workingSpreadsheetTimeZone": "Etc/GMT",
+        "historicalSpreadsheetTimeZone": "America/Mexico_City",
+        "timeZoneEvidence": "Read-only connected spreadsheet metadata; no timezone settings changed",
+        "authenticatedEditorInspected": false,
+        "runtimeVerified": false
+      },
+      "namingMigrationDependency": "column-name-map",
+      "namingMigrationState": "tested-ready-user-installation",
+      "namingMigrationNote": "Header-compatible naming update prepared; source save and AppSheet migration remain user-completed. Retire Cases.ResearchStatus/ResearchNotes; generator returns warnings without a notes write. Preserve all existing timers/progress. See docs/NAMING_DEPLOYMENT.md.",
+      "installationEvidence": "Prepared and synthetically tested only; no live source save or execution by Codex",
+      "note": "Current custom messages retained. Working DOB reads follow the working Sheet timezone; historical reads retain their own Sheet timezone. Install only after column-name-map. No live save claimed."
     },
     {
       "source": "integrations/voice-communications.gs",
       "project": "appsheet-intake",
       "editorFile": "voice-communications",
-      "state": "reconcile-before-replacement",
-      "note": "Original PR #30 call log is user-confirmed live. The complete replacement now includes qualifying transcription and per-match source-row links for newly imported Communications only. CommunicationMatches!A1:H1 and Communications!P1 are created and read back. No newer source save or live feature verification is established. Reconcile any saved edits before replacing only voice-communications. Preserve TIC_VOICE_SYNC_V2 and the existing timer; no baseline reset, manual ingest, trigger change, old-row modification or backfill. Follow docs/VOICE_SOURCE_LINKS.md; transcript display steps remain in docs/VOICE_TRANSCRIPTS.md.",
+      "state": "tested-ready-user-installation",
+      "note": "Complete readable-header replacement includes previously approved qualifying transcript storage and new-import source links, absent from the supplied PR30 source. Install after column-name-map. Preserve TIC_VOICE_SYNC_V2, mailbox binding and existing timer; no initialization, trigger change, backfill or manual ingest. See docs/NAMING_DEPLOYMENT.md.",
+      "savedSourceComparison": {
+        "state": "user-supplied-copy-matches-working-pr30-baseline",
+        "uploadId": "file_00000000ccdc91f5aaa79182c97aaaa9",
+        "uploadedRawSha256": "1b955cf03743105cf02225432a49cf15ff556071ac2e6af7c8d7fca37ba23718",
+        "mainBlobSha": "c614a0459fa5f39b4882f3b9f4e4cf48b23ea45e",
+        "workingBaselineCommit": "10258ea42e994ca5d63f1073a7c1703aa55a74f7",
+        "workingBaselineDifferences": "CRLF line endings only",
+        "mainDifferences": "Qualifying transcript storage and CommunicationMatches source-link records are not in the current supplied copy",
+        "authenticatedEditorInspected": false,
+        "runtimeVerified": false
+      },
       "installedBaselineState": "user-confirmed-live",
-      "candidateState": "tested-ready-user-installation"
+      "candidateState": "tested-ready-user-installation",
+      "namingMigrationDependency": "column-name-map",
+      "namingMigrationState": "tested-ready-user-installation",
+      "namingMigrationNote": "Header-compatible naming update prepared; source save and AppSheet migration remain user-completed. Retire Cases.ResearchStatus/ResearchNotes; generator returns warnings without a notes write. Preserve all existing timers/progress. See docs/NAMING_DEPLOYMENT.md.",
+      "installationEvidence": "Prepared and synthetically tested only; no live source save or execution by Codex"
     },
     {
       "source": "integrations/eligible-cases-install.gs",
       "project": "appsheet-intake",
       "editorFile": "eligible-cases-install",
       "state": "tested-ready-user-installation",
+      "savedSourceComparison": {
+        "state": "user-supplied-copy-matches-main-code",
+        "uploadId": "file_000000008fdc91f590d3cb09de7efad8",
+        "uploadedRawSha256": "bd8416b76b5be12aa63d847bb89ee0df389779d048b6bdb3ea6b6c67040d2f46",
+        "mainBlobSha": "08c3080487928dbb079186f2b514d4f8d74fc8a0",
+        "differences": "CRLF line endings only",
+        "currentProject": "AppSheet Intake",
+        "currentProjectEvidence": "Explicit user confirmation",
+        "authenticatedEditorInspected": false,
+        "runtimeVerified": false
+      },
       "components": [
         "integrations/eligible-cases-core.js",
         "integrations/eligible-cases-adapter.gs"
       ],
-      "note": "Generator-only repair. Add this combined file to AppSheet Intake alongside the existing unchanged history functions. Do not replace other working files. Phase-free new Cases; existing Ready to Refer status default retained. Coordinate user-owned AppSheet changes in docs/CLIENT_ATTACHED_CASES.md before testing."
+      "note": "Current source and AppSheet Intake location confirmed. Complete replacement binds readable headers and retires ResearchNotes requirement/write. Warnings remain in returned results. Install after column-name-map; replace the existing file, without moving or duplicating it.",
+      "namingMigrationDependency": "column-name-map",
+      "namingMigrationState": "tested-ready-user-installation",
+      "namingMigrationNote": "Header-compatible naming update prepared; source save and AppSheet migration remain user-completed. Retire Cases.ResearchStatus/ResearchNotes; generator returns warnings without a notes write. Preserve all existing timers/progress. See docs/NAMING_DEPLOYMENT.md.",
+      "installationEvidence": "Prepared and synthetically tested only; no live source save or execution by Codex"
     }
   ]
 }

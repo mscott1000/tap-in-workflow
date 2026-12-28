@@ -1,0 +1,84 @@
+Worksheet,Current header,Approved header
+ClientIdentities,FirstName,First Name
+ClientIdentities,LastName,Last Name
+ClientIdentities,MiddleName,Middle
+ClientIdentities,Phone,Phone #
+ClientIdentities,ClientStatus,Status
+ClientIdentities,TICWeek,TIC Week
+ClientIdentities,FirstContactDate,Initial Contact
+ClientIdentities,PrimaryService,Primary Service
+ClientIdentities,TICStaff,TIC Staff
+ClientIdentities,PriorTICClient,Prior Client?
+ClientIdentities,PriorTICClientReason,Prior TIC Client Reason
+ClientIdentities,EligibleNotes,Eligible - Notes
+ClientIdentities,IneligibleNotes,Ineligible - Notes
+ClientIdentities,DateFormSubmitted,Date Form Submitted
+ClientIdentities,ReferralSource,Referral Source
+ClientIdentities,ReferToTBP,Refer to TBP?
+ClientIdentities,ReferToHolland,Refer to Holland?
+ClientIdentities,EligibleCases,Eligible Cases
+ClientIdentities,IneligibleCases,Ineligible Cases
+ClientIdentities,ZipCode,Zip Code
+ClientIdentities,CourtDateObtained,Court Date Obtained
+ClientIdentities,PrimaryContactMethod,Primary Contact Method
+ClientIdentities,ContactHistory,Contact History
+ClientIdentities,OnlineForm,Online Form?
+ClientIdentities,PhoneNumber,Phone Number
+ClientIdentities,MailingAddress,Mailing Address
+ClientIdentities,EmailAddress,Email Address
+ClientIdentities,ContactLog,Legacy Contact Log
+Cases,ClientID,Client Identity
+Cases,CaseNumber,Case #
+Cases,AttorneyStatus,Attorney Status
+Cases,CasePhase,Phase
+Cases,CaseStatus,Status
+Cases,NumberOfCounts,# of Counts
+Cases,ChargeType,Charge Type
+Cases,ChargeClass,Charge Class
+Cases,ChargeText,Charge Text
+Cases,ChargeCategory,Charge Category
+Cases,BondAmount,Bond Amount
+Cases,AttorneyName,Attorney Name
+Cases,WarrantIssueDate,Warrant Issue Date
+Cases,PriorTICRecall,Prior TIC Recall?
+Cases,PAOnCall,PA On Call
+Cases,PAConsent,PA Consent
+Cases,WarrantRecalled,Warrant Recalled?
+Cases,NextCourtDate,Next Court Date
+Cases,CaseLink,Case Link
+Cases,RequestSentDate,Request Sent Date
+Cases,ClientNotifiedDate,Client Notified Date
+Cases,NotificationMethod,Notification Method
+Cases,ContactLog,Legacy Contact Log
+Cases,CurrentTask,Current task
+Interactions,ContactMethod,Method
+Interactions,StaffName,Staff member
+IdentityCandidates,ClientRowID,Client
+IdentityCandidates,SourceTab,Source
+IdentityCandidates,MatchReasons,Match Info
+Clients,FirstName,First Name
+Clients,LastName,Last Name
+Clients,MiddleName,Middle
+Clients,ClientStatus,Status
+Clients,TICWeek,TIC Week
+Clients,FirstContactDate,First Contact Date
+Clients,TICStaff,TIC Staff
+Clients,ReasonMissingCourtCategory,Reason for FTA
+Clients,ReasonMissingCourtText,Reason
+Clients,PriorTICClient,Previous Client Check
+Clients,PriorTICClientReason,Previous Client Info
+Clients,EligibleNotes,Eligible Notes
+Clients,IneligibleNotes,Ineligible Notes
+Clients,ReferToHolland,Refer to Holland?
+Clients,EligibleCases,Eligible Cases
+Clients,IneligibleCases,Ineligible Cases
+Clients,PrimaryContactMethod,Primary Contact Method
+Clients,OnlineForm,Did intake form?
+Clients,Notes,Notes from Intake
+Clients,ContactLog,Legacy Contact Log
+Communications,ContactType,Contact Type
+Communications,StaffNotes,Staff Notes
+Communications,FirstName,First Name
+Communications,MiddleName,Middle
+Communications,LastName,Last Name
+Communications,VoicemailTranscript,Voicemail Text
